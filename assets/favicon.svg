@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="30" fill="#18b8c8"/>
+  <!-- Aviator Hat -->
+  <path d="M24 72 C24 36, 104 36, 104 72 L108 98 C108 106, 94 106, 90 94 L88 80 L40 80 L38 94 C34 106, 20 106, 20 98 Z" fill="#8b5a2b" stroke="#4a2c11" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Sherpa Lining -->
+  <path d="M28 66 Q64 52 100 66 L100 76 Q64 64 28 76 Z" fill="#fffbeb" stroke="#4a2c11" stroke-width="4"/>
+  <!-- Pilot Goggles -->
+  <circle cx="46" cy="54" r="16" fill="#1e293b" stroke="#e2e8f0" stroke-width="5"/>
+  <circle cx="82" cy="54" r="16" fill="#1e293b" stroke="#e2e8f0" stroke-width="5"/>
+  <circle cx="46" cy="54" r="10" fill="#38bdf8"/>
+  <circle cx="82" cy="54" r="10" fill="#38bdf8"/>
+  <circle cx="42" cy="50" r="3.5" fill="#ffffff"/>
+  <circle cx="78" cy="50" r="3.5" fill="#ffffff"/>
+  <rect x="60" y="50" width="8" height="8" rx="3" fill="#475569"/>
+  <!-- Happy Smile -->
+  <path d="M46 92 Q64 108 82 92" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+</svg>

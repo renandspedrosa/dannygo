@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#22b8cf" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mundo do Danny Go! 🌈 Jogos Educativos</title>
+  <meta name="description" content="Jogos divertidos e educativos do Danny Go! para crianças de 3 anos: Pula-Pula, Cores e Formas, Contar e Memória." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ==================== MENU PRINCIPAL ==================== -->
+  <div id="menu-screen" class="screen menu-screen">
+    <div class="menu-bg-clouds" aria-hidden="true">
+      <div class="bg-cloud c1"></div>
+      <div class="bg-cloud c2"></div>
+      <div class="bg-cloud c3"></div>
+      <div class="bg-rainbow"></div>
+    </div>
+
+    <header class="menu-header">
+      <div class="menu-brand">
+        <img src="./assets/danny-jump.png" alt="Danny Go pulando" class="menu-danny-avatar" />
+        <div class="menu-title-wrap">
+          <h1 class="menu-title">
+            <span class="title-danny">DANNY GO!</span>
+            <span class="menu-subtitle">Escolha um jogo! 🌈</span>
+          </h1>
+        </div>
+      </div>
+      <button id="menu-btn-sound" class="icon-btn" type="button" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+        <span class="sound-icon-sync">🔊</span>
+      </button>
+    </header>
+
+    <main class="menu-grid" aria-label="Lista de jogos do Danny Go">
+      <!-- Jogo 1: Pula-Pula -->
+      <button type="button" class="game-card card-pula" data-game="pula">
+        <div class="game-card-art">
+          <img src="./assets/danny-run-0.png" alt="Danny Go correndo" class="card-danny-img" />
+          <span class="card-badge-emoji" aria-hidden="true">🦘</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Pula-Pula!</h2>
+          <p class="game-card-skill">🏃 Coordenação e Pulos</p>
+        </div>
+      </button>
+
+      <!-- Jogo 2: Cores e Formas -->
+      <button type="button" class="game-card card-colors" data-game="colors">
+        <div class="game-card-art">
+          <div class="card-mini-shapes" aria-hidden="true">
+            <span class="mini-shape shape-circle"></span>
+            <span class="mini-shape shape-star">★</span>
+            <span class="mini-shape shape-triangle"></span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🎨</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Cores e Formas</h2>
+          <p class="game-card-skill">🌈 Cores e Formas</p>
+        </div>
+      </button>
+
+      <!-- Jogo 3: Conte com o Danny -->
+      <button type="button" class="game-card card-count" data-game="count">
+        <div class="game-card-art">
+          <div class="card-mini-count" aria-hidden="true">
+            <span class="count-chip">1</span>
+            <span class="count-chip">2</span>
+            <span class="count-chip">3</span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🦕</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Conte com o Danny</h2>
+          <p class="game-card-skill">🔢 Números de 1 a 5</p>
+        </div>
+      </button>
+
+      <!-- Jogo 4: Memória do Danny -->
+      <button type="button" class="game-card card-memory" data-game="memory">
+        <div class="game-card-art">
+          <div class="card-mini-pairs" aria-hidden="true">
+            <span class="mini-card">⭐</span>
+            <span class="mini-card">⭐</span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🧠</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Memória do Danny</h2>
+          <p class="game-card-skill">🃏 Atenção e Pares</p>
+        </div>
+      </button>
+    </main>
+
+    <footer class="menu-footer">
+      <p>Feito com carinho para 3 aninhos 💛 Toque em qualquer jogo para brincar!</p>
+    </footer>
+  </div>
+
+  <!-- ==================== JOGO 1: PULA-PULA! ==================== -->
+  <div id="app" class="app screen hidden">
+    <!-- Top HUD Bar -->
+    <header class="hud" aria-label="Placar e controles">
+      <div class="hud-left">
+        <button id="btn-home-pula" class="icon-btn home-btn" type="button" title="Voltar ao Menu" aria-label="Voltar ao Menu">
+          🏠
+        </button>
+        <div class="score-pill" title="Estrelas coletadas">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="score-value" class="pill-number">0</span>
+        </div>
+        <div class="jump-pill" title="Obstáculos pulados">
+          <span class="pill-icon" aria-hidden="true">🦘</span>
+          <span id="jumps-value" class="pill-number">0</span>
+        </div>
+        <div id="hearts-pill" class="hearts-pill hidden" aria-label="Vidas">
+          <span id="hearts-value">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <!-- Party Progress Bar (fills every 5 jumps!) -->
+      <div class="party-meter-wrap" title="Barra de Festa Arco-Íris">
+        <div class="party-meter">
+          <div id="party-fill" class="party-fill"></div>
+        </div>
+        <span class="party-icon" aria-hidden="true">🎉</span>
+      </div>
+
+      <!-- Kid-friendly / Parent quick controls -->
+      <div class="hud-right">
+        <button id="btn-world" class="icon-btn" type="button" title="Trocar cenário" aria-label="Trocar cenário">
+          <span id="world-icon">🌈</span>
+        </button>
+        <button id="btn-speed" class="icon-btn" type="button" title="Trocar velocidade" aria-label="Trocar velocidade">
+          <span id="speed-icon">🐢</span>
+        </button>
+        <button id="btn-mode" class="icon-btn" type="button" title="Modo Livre ou 3 Vidas" aria-label="Trocar modo de jogo">
+          <span id="mode-icon">♾️</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span id="sound-icon" class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main id="stage" class="stage">
+      <canvas id="game-canvas" aria-label="Jogo do Danny Go correndo e pulando obstáculos"></canvas>
+
+      <!-- Floating Celebration Banner -->
+      <div id="party-banner" class="party-banner hidden" aria-live="polite">
+        🎉 FESTA DO DANNY GO! 🌈
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div id="start-overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="sticker-showcase">
+            <img
+              id="start-sticker"
+              src="./assets/danny-jump.png"
+              alt="Figurinha do Danny Go pulando"
+              class="hero-sticker"
+            />
+          </div>
+          <h1 class="game-title">
+            <span class="title-danny">DANNY GO!</span>
+            <span class="title-sub">Pula-Pula!</span>
+          </h1>
+          <p class="game-hint">
+            Aperte <kbd>ESPAÇO</kbd> ou <strong>toque na tela</strong> para pular!
+          </p>
+
+          <!-- World Picker Pills -->
+          <div class="world-picker" role="group" aria-label="Escolha o cenário">
+            <button type="button" class="world-chip active" data-world="park">🌈 Parque</button>
+            <button type="button" class="world-chip" data-world="lava">🌋 Lava</button>
+            <button type="button" class="world-chip" data-world="ice">❄️ Gelo</button>
+          </div>
+
+          <button id="btn-play" class="play-btn" type="button">
+            ▶ JOGAR!
+          </button>
+        </div>
+      </div>
+
+      <!-- Challenge Mode Game Over Overlay (only shown in 3-Hearts mode) -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card gameover-card">
+          <img
+            src="./assets/danny-run.png"
+            alt="Figurinha do Danny Go sorrindo"
+            class="hero-sticker small"
+          />
+          <h2 class="gameover-title">MUITO BEM! 🎉</h2>
+          <div class="gameover-stats">
+            <div class="stat-box">
+              <span class="stat-emoji">⭐</span>
+              <span id="final-stars" class="stat-num">0</span>
+              <span class="stat-label">Estrelas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-emoji">🦘</span>
+              <span id="final-jumps" class="stat-num">0</span>
+              <span class="stat-label">Pulos</span>
+            </div>
+          </div>
+          <button id="btn-replay" class="play-btn" type="button">
+            🔄 JOGAR DE NOVO!
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Giant Jump Button (awesome on Mobile & Tablet + clear visual prompt on PC) -->
+    <footer class="controls-bar">
+      <button id="btn-jump" class="jump-btn" type="button" aria-label="Pular">
+        <span class="jump-btn-emoji" aria-hidden="true">⬆️</span>
+        <span class="jump-btn-text">PULAR!</span>
+        <span class="jump-btn-key">ESPAÇO</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== JOGO 2: CORES E FORMAS ==================== -->
+  <div id="game-colors" class="screen edu-screen edu-colors hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="colors-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Modo de Cores e Formas">
+        <button type="button" class="mode-pill active" data-colors-mode="colors">🎨 Cores</button>
+        <button type="button" class="mode-pill" data-colors-mode="shapes">🔷 Formas</button>
+        <button type="button" class="mode-pill" data-colors-mode="both">🌈 Tudo</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage">
+      <div class="danny-prompt-bar">
+        <img id="colors-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny" />
+        <div class="speech-bubble">
+          <div id="colors-target-preview" class="target-preview" aria-hidden="true"></div>
+          <div class="speech-text-wrap">
+            <p id="colors-prompt-text" class="prompt-text">Ache a cor VERMELHA!</p>
+            <p id="colors-feedback" class="prompt-feedback"></p>
+          </div>
+          <button id="colors-btn-speak" class="speak-btn" type="button" title="Ouvir de novo" aria-label="Ouvir de novo">🗣️</button>
+        </div>
+      </div>
+
+      <div id="colors-choices" class="choices-grid" role="group" aria-label="Opções de cores e formas"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 3: CONTE COM O DANNY ==================== -->
+  <div id="game-count" class="screen edu-screen edu-count hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="count-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-title-pill">🔢 Conte com o Danny!</div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage count-stage">
+      <div class="danny-prompt-bar">
+        <img id="count-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny" />
+        <div class="speech-bubble">
+          <div class="speech-text-wrap">
+            <p id="count-prompt-text" class="prompt-text">Quantos dinossauros você vê?</p>
+            <p id="count-feedback" class="prompt-feedback">Toque nos bichinhos para contar junto! 👆</p>
+          </div>
+          <button id="count-btn-speak" class="speak-btn" type="button" title="Ouvir de novo" aria-label="Ouvir de novo">🗣️</button>
+        </div>
+      </div>
+
+      <div id="count-critters" class="critters-playground" aria-label="Bichinhos para contar"></div>
+
+      <div id="count-options" class="number-options" role="group" aria-label="Escolha o número"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 4: MEMÓRIA DO DANNY ==================== -->
+  <div id="game-memory" class="screen edu-screen edu-memory hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="memory-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Nível da memória">
+        <button type="button" class="mode-pill active" data-memory-pairs="3">⭐ 3 Pares</button>
+        <button type="button" class="mode-pill" data-memory-pairs="4">⭐⭐ 4 Pares</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button id="memory-btn-restart" class="icon-btn" type="button" title="Embaralhar de novo" aria-label="Embaralhar de novo">🔄</button>
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage memory-stage">
+      <div class="danny-prompt-bar compact">
+        <img id="memory-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny small" />
+        <div class="speech-bubble">
+          <div class="speech-text-wrap">
+            <p id="memory-prompt-text" class="prompt-text">Encontre os pares iguais! 🃏</p>
+            <p id="memory-feedback" class="prompt-feedback">Vire duas cartinhas!</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="memory-grid" class="memory-grid pairs-3" aria-label="Tabuleiro de memória"></div>
+
+      <div id="memory-win-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <img src="./assets/danny-jump.png" alt="Danny Go comemorando" class="hero-sticker small" />
+          <h2 class="gameover-title">PARABÉNS! 🎉</h2>
+          <p class="game-hint">Você encontrou todos os pares do Danny Go!</p>
+          <button id="memory-btn-play-again" class="play-btn" type="button">🔄 JOGAR DE NOVO!</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared Confetti Celebration Layer -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="./game.js"></script>
+  <script src="./hub.js"></script>
+</body>
+</html>
