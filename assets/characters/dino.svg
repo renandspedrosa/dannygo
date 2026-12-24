@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200">
+  <defs>
+    <filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="grow"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="grow" operator="in" result="border"/>
+      <feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="skin" cx="45%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#6ee788"/>
+      <stop offset="100%" stop-color="#22a447"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#sticker)" stroke="#14532d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- back spikes -->
+    <path d="M52 112 L50 94 L64 104 Z" fill="#facc15"/>
+    <path d="M64 100 L66 80 L78 94 Z" fill="#facc15"/>
+    <path d="M80 92 L86 72 L95 88 Z" fill="#facc15"/>
+    <!-- tail -->
+    <path d="M70 128 Q34 140 14 116 Q40 126 66 108 Z" fill="url(#skin)"/>
+    <!-- legs -->
+    <ellipse cx="80" cy="174" rx="14" ry="15" fill="url(#skin)"/>
+    <ellipse cx="114" cy="174" rx="14" ry="15" fill="url(#skin)"/>
+    <path d="M70 186 h20 M104 186 h20" stroke-width="3"/>
+    <!-- body -->
+    <ellipse cx="96" cy="136" rx="40" ry="38" fill="url(#skin)"/>
+    <ellipse cx="106" cy="144" rx="22" ry="27" fill="#fde68a" stroke="none"/>
+    <path d="M94 132 h22 M92 144 h26 M95 156 h21" stroke="#eab308" stroke-width="2.5"/>
+    <!-- tiny arm -->
+    <ellipse cx="134" cy="124" rx="10" ry="6" transform="rotate(-20 134 124)" fill="url(#skin)"/>
+    <!-- head -->
+    <ellipse cx="122" cy="76" rx="38" ry="34" fill="url(#skin)"/>
+    <ellipse cx="150" cy="88" rx="30" ry="20" fill="url(#skin)"/>
+    <!-- mouth -->
+    <path d="M128 96 Q150 110 176 92" fill="#ffffff" stroke-width="3.5"/>
+    <circle cx="168" cy="80" r="2.5" fill="#14532d" stroke="none"/>
+    <!-- eye -->
+    <circle cx="124" cy="66" r="11" fill="#ffffff" stroke-width="3"/>
+    <circle cx="127" cy="67" r="6.5" fill="#1e293b" stroke="none"/>
+    <circle cx="125" cy="64" r="2.4" fill="#ffffff" stroke="none"/>
+    <circle cx="140" cy="86" r="6" fill="#f472b6" opacity="0.45" stroke="none"/>
+  </g>
+</svg>

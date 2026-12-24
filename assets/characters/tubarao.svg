@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200">
+  <defs>
+    <filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="grow"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="grow" operator="in" result="border"/>
+      <feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="skin" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#4fb3f5"/>
+      <stop offset="100%" stop-color="#1d78c9"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#sticker)" stroke="#0c3a66" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M44 106 L10 70 Q14 104 20 108 Q14 114 10 146 Z" fill="url(#skin)"/>
+    <!-- dorsal fin -->
+    <path d="M92 74 Q100 40 118 28 Q118 54 132 74 Z" fill="url(#skin)"/>
+    <!-- body -->
+    <path d="M34 108 Q62 64 128 68 Q176 74 190 106 Q176 138 122 142 Q62 148 34 108 Z" fill="url(#skin)"/>
+    <!-- belly -->
+    <path d="M62 120 Q112 146 182 112 Q160 136 118 138 Q82 138 62 120 Z" fill="#f8fafc" stroke="none"/>
+    <!-- side fin -->
+    <path d="M104 128 Q96 150 104 166 Q118 148 130 132 Z" fill="url(#skin)"/>
+    <!-- gills -->
+    <path d="M118 92 Q114 102 118 112 M126 90 Q122 100 126 110" fill="none" stroke-width="3"/>
+    <!-- mouth with rounded teeth -->
+    <path d="M150 114 Q166 126 182 110" fill="#ffffff" stroke-width="3.5"/>
+    <path d="M156 117 q3 5 6 1 M164 120 q3 5 6 0 M172 118 q3 4 5 -1" fill="none" stroke-width="2"/>
+    <!-- eye -->
+    <circle cx="152" cy="92" r="10" fill="#ffffff" stroke-width="3"/>
+    <circle cx="155" cy="93" r="6" fill="#1e293b" stroke="none"/>
+    <circle cx="153" cy="90" r="2.2" fill="#ffffff" stroke="none"/>
+    <circle cx="166" cy="106" r="5" fill="#f472b6" opacity="0.5" stroke="none"/>
+  </g>
+</svg>

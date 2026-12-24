@@ -79,6 +79,23 @@
     sprites.runFrames.push(img);
   }
 
+  // Danny Go! friends (bear, robot & lightsaber) used as obstacles and power-ups
+  const friendSprites = {};
+  [
+    ["bear", "./assets/characters/urso.svg"],
+    ["robot", "./assets/characters/robo.svg"],
+    ["saber", "./assets/characters/sabre.svg"],
+  ].forEach(([key, src]) => {
+    const img = new Image();
+    img.src = src;
+    friendSprites[key] = img;
+  });
+
+  function friendReady(key) {
+    const img = friendSprites[key];
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  }
+
   // -------------------- SOUND ENGINE (Web Audio API - Mobile Safe) --------------------
   const Sound = (() => {
     let enabled = true;
@@ -235,7 +252,7 @@
       groundTop: "#22c55e",
       groundMain: "#d97706",
       groundStripe: "#16a34a",
-      obstacles: ["cone", "drum", "duck", "dino"],
+      obstacles: ["cone", "drum", "duck", "dino", "bear", "bear"],
       hasRainbow: true,
       hasSnow: false,
       hasLavaBubbles: false,
@@ -250,7 +267,7 @@
       groundTop: "#ff595e",
       groundMain: "#ea580c",
       groundStripe: "#facc15",
-      obstacles: ["volcano", "lavaRock", "shark", "dino"],
+      obstacles: ["volcano", "lavaRock", "shark", "dino", "robot"],
       hasRainbow: false,
       hasSnow: false,
       hasLavaBubbles: true,
@@ -265,7 +282,7 @@
       groundTop: "#ffffff",
       groundMain: "#38bdf8",
       groundStripe: "#bae6fd",
-      obstacles: ["snowman", "penguin", "iceCube", "shark"],
+      obstacles: ["snowman", "penguin", "iceCube", "shark", "bear", "robot"],
       hasRainbow: false,
       hasSnow: true,
       hasLavaBubbles: false,
@@ -566,8 +583,9 @@
 
     // Friendly, chunky, clearly readable obstacle sizes (never too tall for a 3-year-old's jump!)
     const s = state.scale;
-    const baseW = (kind === "dino" ? 68 : kind === "shark" ? 72 : 58) * s;
-    const baseH = (kind === "snowman" ? 70 : kind === "cone" ? 60 : kind === "shark" ? 56 : 64) * s;
+    const baseW = (kind === "dino" ? 68 : kind === "shark" ? 72 : kind === "bear" ? 64 : 58) * s;
+    const baseH =
+      (kind === "snowman" ? 70 : kind === "cone" ? 60 : kind === "shark" ? 56 : kind === "bear" ? 66 : 64) * s;
 
     const obs = {
       kind,
@@ -585,10 +603,11 @@
 
     state.obstacles.push(obs);
 
-    // Spawn a guiding golden star / lightning bolt right above the obstacle so toddlers naturally jump for it!
+    // Spawn a guiding golden star / lightning bolt / lightsaber right above the obstacle so toddlers naturally jump for it!
     const arcHeight = baseH + 72 * s;
+    const roll = Math.random();
     state.collectibles.push({
-      kind: Math.random() < 0.72 ? "star" : "bolt",
+      kind: roll < 0.62 ? "star" : roll < 0.84 ? "bolt" : "saber",
       x: obs.x + obs.w * 0.5,
       y: state.groundY - arcHeight,
       r: 22 * s,
@@ -600,8 +619,9 @@
   function spawnBonusStar() {
     const s = state.scale;
     const high = Math.random() < 0.55;
+    const roll = Math.random();
     state.collectibles.push({
-      kind: Math.random() < 0.8 ? "star" : "bolt",
+      kind: roll < 0.7 ? "star" : roll < 0.88 ? "bolt" : "saber",
       x: state.width + 60,
       y: state.groundY - (high ? 130 : 54) * s,
       r: 21 * s,
@@ -939,10 +959,21 @@
       const hitDist = player.width * 0.55 + col.r;
 
       if (dx * dx + dy * dy <= hitDist * hitDist) {
-        state.stars += col.kind === "bolt" ? 2 : 1;
+        const isSaber = col.kind === "saber";
+        state.stars += isSaber ? 3 : col.kind === "bolt" ? 2 : 1;
         Sound.star();
-        spawnBurst(col.x, col.y, 12, ["#fef08a", "#facc15", "#ffffff", "#38bdf8"]);
-        addPopup(col.kind === "bolt" ? "+2 ⚡" : "+1 ⭐", col.x, col.y - 10, "#fef08a");
+        spawnBurst(col.x, col.y, isSaber ? 18 : 12, isSaber
+          ? ["#38bdf8", "#7dd3fc", "#ffffff", "#a5f3fc"]
+          : ["#fef08a", "#facc15", "#ffffff", "#38bdf8"]);
+        addPopup(
+          isSaber ? "+3 SABRE DE LUZ! ⚔️" : col.kind === "bolt" ? "+2 ⚡" : "+1 ⭐",
+          col.x,
+          col.y - 10,
+          isSaber ? "#7dd3fc" : "#fef08a"
+        );
+        if (isSaber && window.DannyHub && typeof window.DannyHub.playVoice === "function") {
+          window.DannyHub.playVoice("name-saber");
+        }
         updateHud();
         state.collectibles.splice(i, 1);
       }
@@ -1347,7 +1378,15 @@
     ctx.save();
     ctx.translate(col.x, col.y + bob);
 
-    if (col.kind === "star") {
+    if (col.kind === "saber" && friendReady("saber")) {
+      // Glowing Danny Go! lightsaber power-up (worth 3 stars!)
+      ctx.rotate(Math.sin(col.phase * 0.8) * 0.3);
+      const pulse = 1 + Math.sin(col.phase * 2) * 0.06;
+      const d = col.r * 3.1 * pulse;
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 16;
+      ctx.drawImage(friendSprites.saber, -d / 2, -d / 2, d, d);
+    } else if (col.kind === "star") {
       ctx.rotate(Math.sin(col.phase * 0.6) * 0.18);
       drawStarShape(0, 0, 5, col.r, col.r * 0.48, "#facc15", "#ffffff", 4);
       // Cute star eyes
@@ -1431,11 +1470,25 @@
       case "shark":
         drawCuteShark(w, h);
         break;
+      case "bear":
+        if (friendReady("bear")) drawFriendObstacle(friendSprites.bear, h, 1.36);
+        else drawCuteDino(w, h);
+        break;
+      case "robot":
+        if (friendReady("robot")) drawFriendObstacle(friendSprites.robot, h, 1.34);
+        else drawCuteIceCube(w, h);
+        break;
       default:
         drawCuteCone(w, h);
     }
 
     ctx.restore();
+  }
+
+  // Draws an illustrated Danny Go! friend standing on the ground (ctx is centered on the obstacle box)
+  function drawFriendObstacle(img, h, sizeFactor) {
+    const d = h * sizeFactor;
+    ctx.drawImage(img, -d / 2, h * 0.5 - d * 0.95, d, d);
   }
 
   // Helper: cute sticker-style face for obstacles (always friendly & funny for 3-year-olds!)

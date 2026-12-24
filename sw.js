@@ -2,7 +2,7 @@
    MUNDO DO DANNY GO! — SERVICE WORKER (PWA + OFFLINE)
    ============================================================================ */
 
-const CACHE_NAME = "danny-go-v1";
+const CACHE_NAME = "danny-go-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,12 @@ const CORE_ASSETS = [
   "./assets/danny-run-3.png",
   "./assets/danny-run-4.png",
   "./assets/danny-run-5.png",
+  "./assets/characters/urso.svg",
+  "./assets/characters/sabre.svg",
+  "./assets/characters/dino.svg",
+  "./assets/characters/tubarao.svg",
+  "./assets/characters/robo.svg",
+  "./assets/characters/foguete.svg",
 ];
 
 self.addEventListener("install", (event) => {

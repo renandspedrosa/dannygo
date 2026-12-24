@@ -631,13 +631,18 @@
   // ==================== JOGO 3: CONTE COM O DANNY! ====================
   const CountGame = (() => {
     const CRITTERS = [
-      { id: "dino", emoji: "🦕", singular: "dinossauro", plural: "dinossauros", question: "Quantos" },
-      { id: "shark", emoji: "🦈", singular: "tubarão", plural: "tubarões", question: "Quantos" },
+      { id: "bear", img: "./assets/characters/urso.svg", singular: "urso", plural: "ursos", question: "Quantos" },
+      { id: "saber", img: "./assets/characters/sabre.svg", singular: "sabre de luz", plural: "sabres de luz", question: "Quantos" },
+      { id: "dino", img: "./assets/characters/dino.svg", singular: "dinossauro", plural: "dinossauros", question: "Quantos" },
+      { id: "shark", img: "./assets/characters/tubarao.svg", singular: "tubarão", plural: "tubarões", question: "Quantos" },
+      { id: "robot", img: "./assets/characters/robo.svg", singular: "robô", plural: "robôs", question: "Quantos" },
+      { id: "rocket", img: "./assets/characters/foguete.svg", singular: "foguete", plural: "foguetes", question: "Quantos" },
       { id: "duck", emoji: "🦆", singular: "patinho", plural: "patinhos", question: "Quantos" },
       { id: "penguin", emoji: "🐧", singular: "pinguim", plural: "pinguins", question: "Quantos" },
       { id: "star", emoji: "⭐", singular: "estrela", plural: "estrelas", question: "Quantas" },
       { id: "drum", emoji: "🥁", singular: "tambor", plural: "tambores", question: "Quantos" },
     ];
+    let lastCritterId = "";
 
     const NUM_WORDS = ["", "um", "dois", "três", "quatro", "cinco"];
 
@@ -671,7 +676,12 @@
       targetCount = n;
       lastCount = n;
 
-      currentCritter = CRITTERS[Math.floor(Math.random() * CRITTERS.length)];
+      // Prefer the illustrated Danny Go! friends (70%) and avoid repeating the same one twice
+      const illustrated = CRITTERS.filter((c) => c.img);
+      const critterPool = Math.random() < 0.7 ? illustrated : CRITTERS;
+      const candidates = critterPool.filter((c) => c.id !== lastCritterId);
+      currentCritter = candidates[Math.floor(Math.random() * candidates.length)];
+      lastCritterId = currentCritter.id;
       promptEl.textContent = `${currentCritter.question} ${currentCritter.plural} você vê?`;
       feedbackEl.textContent = "Toque nos bichinhos para contar junto! 👆";
       currentPromptSpeech = `${currentCritter.question} ${currentCritter.plural} você vê? Vamos contar!`;
@@ -682,7 +692,9 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "critter-btn";
-        btn.innerHTML = `<span aria-hidden="true">${currentCritter.emoji}</span>`;
+        btn.innerHTML = currentCritter.img
+          ? `<img src="${currentCritter.img}" alt="" aria-hidden="true" draggable="false" />`
+          : `<span aria-hidden="true">${currentCritter.emoji}</span>`;
         btn.setAttribute("aria-label", currentCritter.singular);
         btn.addEventListener("click", () => {
           if (locked) return;
@@ -786,15 +798,21 @@
   // ==================== JOGO 4: MEMÓRIA DO DANNY! ====================
   const MemoryGame = (() => {
     const CARD_DECK = [
-      { id: "danny-jump", img: "./assets/danny-jump.png", label: "Danny!" },
-      { id: "danny-run", img: "./assets/danny-run-0.png", label: "Correr!" },
-      { id: "dino", emoji: "🦕", label: "Dino" },
-      { id: "shark", emoji: "🦈", label: "Tubarão" },
-      { id: "duck", emoji: "🦆", label: "Patinho" },
-      { id: "penguin", emoji: "🐧", label: "Pinguim" },
-      { id: "volcano", emoji: "🌋", label: "Vulcão" },
-      { id: "star", emoji: "⭐", label: "Estrela" },
+      { id: "danny-jump", img: "./assets/danny-jump.png", label: "Danny!", voice: "name-danny" },
+      { id: "danny-run", img: "./assets/danny-run-0.png", label: "Correr!", voice: "name-run" },
+      { id: "bear", img: "./assets/characters/urso.svg", label: "Urso", voice: "name-bear" },
+      { id: "saber", img: "./assets/characters/sabre.svg", label: "Sabre de Luz", voice: "name-saber" },
+      { id: "dino", img: "./assets/characters/dino.svg", label: "Dino", voice: "name-dino" },
+      { id: "shark", img: "./assets/characters/tubarao.svg", label: "Tubarão", voice: "name-shark" },
+      { id: "robot", img: "./assets/characters/robo.svg", label: "Robô", voice: "name-robot" },
+      { id: "rocket", img: "./assets/characters/foguete.svg", label: "Foguete", voice: "name-rocket" },
+      { id: "duck", emoji: "🦆", label: "Patinho", voice: "name-duck" },
+      { id: "penguin", emoji: "🐧", label: "Pinguim", voice: "name-penguin" },
+      { id: "volcano", emoji: "🌋", label: "Vulcão", voice: "name-volcano" },
+      { id: "star", emoji: "⭐", label: "Estrela", voice: "name-star" },
     ];
+    // Characters with illustrations come first so small boards always show the Danny Go! friends
+    const FEATURED_IDS = ["danny-jump", "bear", "saber", "dino", "shark", "robot", "rocket", "danny-run"];
 
     const starsEl = document.getElementById("memory-stars");
     const dannyEl = document.getElementById("memory-danny");
@@ -809,7 +827,7 @@
 
     const MIN_PAIRS = 2; // 4 cartas
     const DEFAULT_PAIRS = 3; // 6 cartas (padrão)
-    const MAX_PAIRS = CARD_DECK.length; // 16 cartas
+    const MAX_PAIRS = CARD_DECK.length; // 24 cartas
 
     let pairCount = DEFAULT_PAIRS;
     let stars = 0;
@@ -836,7 +854,9 @@
       updateStepperUI();
 
       gridEl.className = `memory-grid pairs-${pairCount}`;
-      const chosen = shuffle(CARD_DECK).slice(0, pairCount);
+      const featured = shuffle(CARD_DECK.filter((c) => FEATURED_IDS.includes(c.id)));
+      const others = shuffle(CARD_DECK.filter((c) => !FEATURED_IDS.includes(c.id)));
+      const chosen = [...featured, ...others].slice(0, pairCount);
       const deck = shuffle([...chosen, ...chosen]);
 
       gridEl.innerHTML = "";
@@ -891,6 +911,9 @@
         starsEl.textContent = String(stars);
         feedbackEl.textContent = `${randomPraise()} Par de ${item.label}!`;
         HubAudio.success();
+        if (item.voice) {
+          setTimeout(() => HubAudio.playVoice(item.voice, item.label), 380);
+        }
         celebrateDanny(dannyEl);
         spawnConfetti(16);
 
@@ -1036,6 +1059,7 @@
   window.DannyHub = {
     showScreen,
     setSoundEnabled: HubAudio.setEnabled,
+    playVoice: HubAudio.playVoice,
   };
 
   // ==================== PWA: SERVICE WORKER & INSTALL APP ====================
