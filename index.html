@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#22b8cf" />
+  <meta name="theme-color" content="#18b8c8" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Danny Go!" />
   <title>Mundo do Danny Go! 🌈 Jogos Educativos</title>
   <meta name="description" content="Jogos divertidos e educativos do Danny Go! para crianças de 3 anos: Pula-Pula, Cores e Formas, Contar e Memória." />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -34,9 +38,14 @@
           </h1>
         </div>
       </div>
-      <button id="menu-btn-sound" class="icon-btn" type="button" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
-        <span class="sound-icon-sync">🔊</span>
-      </button>
+      <div class="menu-header-actions">
+        <button id="btn-install-app" class="install-pill-btn hidden" type="button" title="Adicionar atalho na tela inicial" aria-label="Instalar aplicativo">
+          📲 <span>Instalar App</span>
+        </button>
+        <button id="menu-btn-sound" class="icon-btn" type="button" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
     </header>
 
     <main class="menu-grid" aria-label="Lista de jogos do Danny Go">
@@ -355,6 +364,23 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- Install App Guide Overlay (iPhone / Safari & fallback) -->
+  <div id="install-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="overlay-card install-card">
+      <img src="./assets/icon-192.png" alt="Ícone do app Danny Go!" class="install-app-icon" />
+      <h2 id="install-modal-title" class="gameover-title">Instalar Danny Go! 📲</h2>
+      <p id="install-modal-desc" class="game-hint">
+        Adicione na tela inicial do celular para abrir em tela cheia como um aplicativo:
+      </p>
+      <ol id="install-steps" class="install-steps">
+        <li>Toque no botão <strong>Compartilhar (⬆️)</strong> na barra do Safari.</li>
+        <li>Role e toque em <strong>Adicionar à Tela de Início (+)</strong>.</li>
+        <li>Toque em <strong>Adicionar</strong> no canto superior direito!</li>
+      </ol>
+      <button id="btn-close-install" class="play-btn" type="button">👍 ENTENDI!</button>
+    </div>
   </div>
 
   <!-- Shared Confetti Celebration Layer -->

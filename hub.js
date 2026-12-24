@@ -1016,6 +1016,87 @@
     setSoundEnabled: HubAudio.setEnabled,
   };
 
+  // ==================== PWA: SERVICE WORKER & INSTALL APP ====================
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  const btnInstallApp = document.getElementById("btn-install-app");
+  const installOverlay = document.getElementById("install-overlay");
+  const installStepsEl = document.getElementById("install-steps");
+  const btnCloseInstall = document.getElementById("btn-close-install");
+  let deferredInstallPrompt = null;
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isMobile = isIOS || /Android/i.test(navigator.userAgent);
+
+  if (btnInstallApp && !isStandalone && isMobile) {
+    // On iOS & Android show the button right away so parents can always create the shortcut
+    btnInstallApp.classList.remove("hidden");
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnInstallApp && !isStandalone) {
+      btnInstallApp.classList.remove("hidden");
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (btnInstallApp) btnInstallApp.classList.add("hidden");
+    if (installOverlay) installOverlay.classList.add("hidden");
+  });
+
+  if (btnInstallApp) {
+    btnInstallApp.addEventListener("click", async () => {
+      HubAudio.pop();
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (_) {}
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      if (installStepsEl) {
+        if (isIOS) {
+          installStepsEl.innerHTML = `
+            <li>Toque no botão <strong>Compartilhar (⬆️)</strong> na barra do Safari.</li>
+            <li>Role para baixo e toque em <strong>Adicionar à Tela de Início (+)</strong>.</li>
+            <li>Toque em <strong>Adicionar</strong> no canto superior direito!</li>
+          `;
+        } else {
+          installStepsEl.innerHTML = `
+            <li>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior do navegador.</li>
+            <li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+            <li>Confirme tocando em <strong>Instalar</strong>!</li>
+          `;
+        }
+      }
+      if (installOverlay) installOverlay.classList.remove("hidden");
+    });
+  }
+
+  if (btnCloseInstall && installOverlay) {
+    btnCloseInstall.addEventListener("click", () => {
+      HubAudio.pop();
+      installOverlay.classList.add("hidden");
+    });
+    installOverlay.addEventListener("click", (e) => {
+      if (e.target === installOverlay) {
+        installOverlay.classList.add("hidden");
+      }
+    });
+  }
+
   // Start on the Game Selection Menu
   showScreen("menu");
 })();
