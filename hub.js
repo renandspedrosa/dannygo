@@ -363,6 +363,9 @@
       if (!fromPula && window.DannyPulaGame && typeof window.DannyPulaGame.setSoundEnabled === "function") {
         window.DannyPulaGame.setSoundEnabled(enabled);
       }
+      if (window.DannyGlowGame && typeof window.DannyGlowGame.setSoundEnabled === "function") {
+        window.DannyGlowGame.setSoundEnabled(enabled);
+      }
     }
 
     function toggle() {
@@ -391,6 +394,7 @@
       setTimeout(() => piece.remove(), 1700);
     }
   }
+  window.__spawnDannyConfetti = spawnConfetti;
 
   function shuffle(arr) {
     const copy = arr.slice();
@@ -988,6 +992,7 @@
     colors: document.getElementById("game-colors"),
     count: document.getElementById("game-count"),
     memory: document.getElementById("game-memory"),
+    glow: document.getElementById("game-glow"),
   };
 
   let activeScreen = "menu";
@@ -1000,6 +1005,7 @@
     if (activeScreen === "colors") ColorsGame.exit();
     if (activeScreen === "count") CountGame.exit();
     if (activeScreen === "memory") MemoryGame.exit();
+    if (activeScreen === "glow" && window.DannyGlowGame) window.DannyGlowGame.exit();
 
     Object.entries(screens).forEach(([key, el]) => {
       if (el) el.classList.toggle("hidden", key !== name);
@@ -1012,6 +1018,7 @@
     if (name === "colors") ColorsGame.enter();
     if (name === "count") CountGame.enter();
     if (name === "memory") MemoryGame.enter();
+    if (name === "glow" && window.DannyGlowGame) window.DannyGlowGame.enter();
   }
 
   // Menu game cards

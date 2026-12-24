@@ -1721,3 +1721,531 @@ body {
     display: none;
   }
 }
+
+
+/* ==================== MENU CARD: GLOW GENIUS! ==================== */
+.card-glow {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 28px);
+  background: linear-gradient(135deg, #0f172a 0%, #311068 50%, #0e7490 100%);
+  border-color: #67e8f9;
+  box-shadow: 0 9px 0 rgba(15, 23, 42, 0.35), 0 0 26px rgba(0, 245, 255, 0.35);
+}
+
+.card-glow .game-card-art {
+  width: auto;
+  height: clamp(78px, 14vh, 110px);
+}
+
+.card-glow .game-card-info {
+  text-align: left;
+}
+
+.card-glow .game-card-title {
+  color: #67e8f9;
+  text-shadow: 0 0 14px rgba(0, 245, 255, 0.7), 0 3px 0 rgba(15, 23, 42, 0.5);
+}
+
+/* ==================== JOGO 5: GLOW GENIUS! (BASTÕES DE LUZ) ==================== */
+.edu-glow {
+  position: relative;
+  background: radial-gradient(circle at 50% 25%, #24104f 0%, #0b1026 58%, #050714 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.glow-bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 133, 0.09) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+}
+
+.glow-spotlights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(0, 245, 255, 0.16), transparent 40%),
+    radial-gradient(circle at 82% 22%, rgba(57, 255, 20, 0.14), transparent 40%),
+    radial-gradient(circle at 20% 78%, rgba(255, 42, 133, 0.16), transparent 42%),
+    radial-gradient(circle at 80% 78%, rgba(255, 230, 0, 0.14), transparent 42%);
+}
+
+.glow-hud {
+  position: relative;
+  z-index: 10;
+}
+
+.glow-pill {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(103, 232, 249, 0.65);
+  color: #ffffff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 14px rgba(0, 245, 255, 0.22);
+}
+
+.glow-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 920px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px 10px;
+  gap: clamp(6px, 1.4vh, 12px);
+}
+
+.glow-top-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.glow-status-pill {
+  background: rgba(15, 23, 42, 0.82);
+  border: 2.5px solid rgba(103, 232, 249, 0.7);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.8vw, 1.25rem);
+  text-align: center;
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.glow-status-pill.tone-go {
+  border-color: #39ff14;
+  color: #d9f99d;
+  box-shadow: 0 0 22px rgba(57, 255, 20, 0.45);
+  transform: scale(1.03);
+}
+
+.glow-status-pill.tone-win {
+  border-color: #ffe600;
+  color: #fef08a;
+  box-shadow: 0 0 26px rgba(255, 230, 0, 0.55);
+}
+
+.glow-status-pill.tone-oops {
+  border-color: #ff2a85;
+  color: #fbcfe8;
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.45);
+}
+
+.glow-progress-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 14px;
+}
+
+.glow-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.glow-dot.current {
+  border-color: #ffffff;
+  transform: scale(1.25);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.glow-dot.done {
+  border-color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* ==================== ARENA: BATERIA NEON (DANNY ATRÁS + 4 FORMAS NA FRENTE) ==================== */
+.glow-arena {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 820px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 0 6px;
+}
+
+.glow-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 10;
+}
+
+/* Danny Go posicionado ATRÁS da bateria, centralizado (animado em 60fps via JS) */
+.glow-danny-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(195px, 38vh, 330px);
+  margin-bottom: clamp(-54px, -7vh, -28px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.glow-danny-halo {
+  position: absolute;
+  width: 96%;
+  height: 86%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 245, 255, 0.28) 0%, rgba(255, 42, 133, 0.16) 55%, transparent 74%);
+  filter: blur(10px);
+  animation: haloPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes haloPulse {
+  from { transform: scale(0.92); opacity: 0.7; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+
+.glow-danny-img {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: clamp(165px, 44vw, 300px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(0, 245, 255, 0.45));
+  transition: filter 0.12s ease;
+}
+
+.glow-danny-wrap.hitting .glow-danny-img {
+  filter: drop-shadow(0 0 28px var(--hit-glow, #00f5ff));
+}
+
+/* Rack de Bateria na FRENTE do Danny Go */
+.glow-drum-rack {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  justify-items: center;
+  gap: clamp(8px, 2vw, 18px);
+  padding: 12px clamp(4px, 1.5vw, 14px) 10px;
+  perspective: 720px;
+}
+
+/* Barra metálica neon de suporte da bateria */
+.glow-drum-rack::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 24px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00f5ff, #39ff14, #ff2a85, #ffe600);
+  opacity: 0.42;
+  filter: blur(1px);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pad-circle { --neon: #00f5ff; --neon-bg: rgba(0, 245, 255, 0.16); }
+.pad-triangle { --neon: #39ff14; --neon-bg: rgba(57, 255, 20, 0.16); }
+.pad-square { --neon: #ff2a85; --neon-bg: rgba(255, 42, 133, 0.16); }
+.pad-star { --neon: #ffe600; --neon-bg: rgba(255, 230, 0, 0.16); }
+
+/* Arco ergonômico de bateria: pontas levemente mais altas e inclinadas para o centro */
+.drum-0 { --drum-y: -14px; --drum-rot: -7deg; }
+.drum-1 { --drum-y: 4px; --drum-rot: -2deg; }
+.drum-2 { --drum-y: 4px; --drum-rot: 2deg; }
+.drum-3 { --drum-y: -14px; --drum-rot: 7deg; }
+
+.glow-pad {
+  position: relative;
+  z-index: 4;
+  appearance: none;
+  font-family: inherit;
+  width: 100%;
+  max-width: 176px;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 50% / 44%;
+  border: 5px solid var(--neon);
+  background:
+    radial-gradient(circle at 50% 42%, var(--neon-bg) 0%, rgba(15, 23, 42, 0.9) 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.45));
+  color: var(--neon);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transform: translateY(var(--drum-y, 0px)) rotateX(16deg) rotateZ(var(--drum-rot, 0deg));
+  box-shadow:
+    0 10px 0 rgba(5, 8, 22, 0.85),
+    0 13px 0 color-mix(in srgb, var(--neon) 55%, #000000),
+    0 0 18px color-mix(in srgb, var(--neon) 45%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--neon) 24%, transparent);
+  transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background 0.12s ease, filter 0.12s ease;
+  opacity: 0.84;
+  overflow: visible;
+}
+
+.glow-pad.ready {
+  opacity: 0.96;
+}
+
+.glow-pad.ready:hover {
+  transform: translateY(calc(var(--drum-y, 0px) - 4px)) rotateX(12deg) rotateZ(var(--drum-rot, 0deg)) scale(1.04);
+}
+
+.glow-pad:active:not(:disabled) {
+  transform: translateY(calc(var(--drum-y, 0px) + 6px)) rotateX(22deg) rotateZ(var(--drum-rot, 0deg)) scale(0.95);
+}
+
+.glow-pad.lit {
+  opacity: 1;
+  transform: translateY(calc(var(--drum-y, 0px) + 7px)) rotateX(20deg) rotateZ(var(--drum-rot, 0deg)) scale(1.08);
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, var(--neon) 56%, rgba(15, 23, 42, 0.5) 100%);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow:
+    0 4px 0 rgba(5, 8, 22, 0.85),
+    0 0 34px var(--neon),
+    0 0 68px var(--neon),
+    inset 0 0 28px #ffffff;
+  filter: brightness(1.18);
+}
+
+.drum-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 3px solid var(--neon);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glow-pad.lit .drum-ripple {
+  animation: drumRipple 0.42s ease-out forwards;
+}
+
+@keyframes drumRipple {
+  0% { transform: scale(0.96); opacity: 0.95; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+
+.glow-pad.wrong {
+  animation: glowShake 0.36s ease;
+  border-color: #ef4444;
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
+}
+
+@keyframes glowShake {
+  0%, 100% { transform: translateY(var(--drum-y, 0px)) translateX(0); }
+  25% { transform: translateY(var(--drum-y, 0px)) translateX(-8px); }
+  75% { transform: translateY(var(--drum-y, 0px)) translateX(8px); }
+}
+
+.glow-shape-svg {
+  width: clamp(42px, 8.5vw, 76px);
+  height: clamp(42px, 8.5vw, 76px);
+  filter: drop-shadow(0 0 10px var(--neon));
+}
+
+.glow-pad-label {
+  font-size: clamp(0.62rem, 1.8vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--neon);
+}
+
+.glow-pad-key {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+
+/* Feixe de luz e faíscas neon */
+.glow-beam {
+  position: absolute;
+  height: 10px;
+  border-radius: 999px;
+  transform-origin: 0 50%;
+  animation: beamFlash 0.32s ease-out forwards;
+}
+
+@keyframes beamFlash {
+  0% { opacity: 0.98; height: 14px; }
+  100% { opacity: 0; height: 3px; }
+}
+
+.glow-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: sparkFly 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkFly {
+  0% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0.1); opacity: 0; }
+}
+
+/* ==================== TURMA DANÇANTE DA FRANQUIA ==================== */
+.glow-crew-bar {
+  width: min(100%, 720px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.8vw, 14px);
+  padding: 6px 10px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 2px solid rgba(103, 232, 249, 0.3);
+  box-shadow: inset 0 0 18px rgba(0, 245, 255, 0.08);
+}
+
+.glow-crew-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.glow-crew-member img {
+  height: clamp(46px, 8.5vh, 72px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.16s ease;
+}
+
+.glow-crew-member span {
+  font-size: clamp(0.65rem, 1.9vw, 0.82rem);
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.glow-crew-member.bounce img {
+  animation: crewBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glow-crew-member.party img {
+  animation: crewParty 0.55s ease-in-out 2;
+}
+
+@keyframes crewBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.1); }
+}
+
+@keyframes crewParty {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-14px) rotate(-10deg) scale(1.14); }
+  75% { transform: translateY(-10px) rotate(10deg) scale(1.14); }
+}
+
+/* ==================== OVERLAYS DO GLOW GENIUS ==================== */
+.glow-overlay {
+  background: rgba(5, 7, 20, 0.72);
+}
+
+.glow-overlay-card {
+  background: linear-gradient(180deg, #171238 0%, #0b1026 100%);
+  border-color: #67e8f9;
+  color: #ffffff;
+  box-shadow: 0 0 38px rgba(0, 245, 255, 0.32), inset 0 -6px 0 rgba(0, 245, 255, 0.25);
+}
+
+.title-glow-neon {
+  font-size: clamp(1.8rem, 6.5vw, 2.55rem);
+  font-weight: 700;
+  color: #67e8f9;
+  text-shadow: 0 0 18px rgba(0, 245, 255, 0.85), 0 4px 0 #1e1b4b;
+  margin: 0;
+}
+
+.title-glow-sub {
+  font-size: clamp(1.15rem, 4vw, 1.55rem);
+  font-weight: 700;
+  color: #f472b6;
+  text-shadow: 0 0 14px rgba(255, 42, 133, 0.75);
+}
+
+.glow-hint {
+  color: #e2e8f0;
+  font-size: clamp(0.95rem, 2.8vw, 1.12rem);
+  margin: 10px 0 14px;
+  line-height: 1.4;
+}
+
+.glow-loading {
+  color: #fde047;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.glow-play-btn {
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%);
+  box-shadow: 0 6px 0 #075985, 0 0 24px rgba(0, 245, 255, 0.55);
+}
+
+.glow-stat-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(103, 232, 249, 0.45);
+  color: #ffffff;
+}
+
+.glow-stat-box .stat-label {
+  color: #cbd5e1;
+}
+
+@media (max-width: 560px) {
+  .glow-danny-wrap {
+    height: clamp(165px, 34vh, 240px);
+    margin-bottom: -26px;
+  }
+  .glow-drum-rack {
+    gap: 6px;
+    padding: 8px 2px 6px;
+  }
+  .drum-0 { --drum-y: -8px; --drum-rot: -5deg; }
+  .drum-1 { --drum-y: 3px; --drum-rot: -1.5deg; }
+  .drum-2 { --drum-y: 3px; --drum-rot: 1.5deg; }
+  .drum-3 { --drum-y: -8px; --drum-rot: 5deg; }
+  .glow-pad {
+    border-width: 4px;
+    aspect-ratio: 1 / 1;
+  }
+  .glow-pad-key {
+    display: none;
+  }
+}

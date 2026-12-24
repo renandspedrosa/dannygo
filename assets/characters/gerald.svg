@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" fill="none">
+  <defs>
+    <linearGradient id="ge-shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="ge-shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <!-- Wild Curly Hair -->
+  <g fill="#312e81" stroke="#1e1b4b" stroke-width="4.5">
+    <circle cx="72" cy="52" r="20"/>
+    <circle cx="96" cy="36" r="22"/>
+    <circle cx="124" cy="36" r="22"/>
+    <circle cx="148" cy="52" r="20"/>
+    <circle cx="64" cy="74" r="16"/>
+    <circle cx="156" cy="74" r="16"/>
+  </g>
+
+  <!-- Fun Dancing Arms -->
+  <path d="M74 146 C48 158 34 136 28 118" stroke="#f7c8a6" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="26" cy="112" r="11" fill="#f7c8a6" stroke="#1e1b4b" stroke-width="4"/>
+  <path d="M146 146 C174 128 184 102 192 84" stroke="#f7c8a6" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="194" cy="80" r="11" fill="#f7c8a6" stroke="#1e1b4b" stroke-width="4"/>
+
+  <!-- Legs & Sneakers -->
+  <path d="M92 198 L82 232" stroke="#f7c8a6" stroke-width="16" stroke-linecap="round"/>
+  <path d="M128 198 L142 230" stroke="#f7c8a6" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="74" cy="238" rx="20" ry="11" fill="#38bdf8" stroke="#1e1b4b" stroke-width="4.5"/>
+  <ellipse cx="148" cy="238" rx="20" ry="11" fill="#38bdf8" stroke="#1e1b4b" stroke-width="4.5"/>
+
+  <!-- Shorts & Purple Shirt -->
+  <rect x="74" y="172" width="72" height="34" rx="14" fill="url(#ge-shorts)" stroke="#1e1b4b" stroke-width="4.5"/>
+  <rect x="70" y="128" width="80" height="54" rx="22" fill="url(#ge-shirt)" stroke="#1e1b4b" stroke-width="5"/>
+  <!-- Lightning Bolt on Shirt -->
+  <polygon points="114,138 100,158 111,158 106,174 122,152 111,152" fill="#fde047" stroke="#713f12" stroke-width="2"/>
+
+  <!-- Head -->
+  <ellipse cx="110" cy="88" rx="44" ry="42" fill="#f7c8a6" stroke="#1e1b4b" stroke-width="5"/>
+  <!-- Retro Sport Headband -->
+  <path d="M68 72 Q110 58 152 72 L152 82 Q110 68 68 82 Z" fill="#4ade80" stroke="#1e1b4b" stroke-width="3.5"/>
+  <path d="M72 77 Q110 64 148 77" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Goofy Big Expressive Eyes -->
+  <circle cx="92" cy="90" r="11" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
+  <circle cx="94" cy="90" r="5" fill="#1e1b4b"/>
+  <circle cx="96" cy="87.5" r="2" fill="#ffffff"/>
+  <circle cx="128" cy="90" r="12" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>
+  <circle cx="126" cy="90" r="5.5" fill="#1e1b4b"/>
+  <circle cx="128" cy="87.5" r="2" fill="#ffffff"/>
+
+  <!-- Big Goofy Grin -->
+  <path d="M90 107 Q110 126 130 107 Z" fill="#ef4444" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M94 108 Q110 113 126 108" fill="#ffffff"/>
+</svg>

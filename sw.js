@@ -2,12 +2,13 @@
    MUNDO DO DANNY GO! — SERVICE WORKER (PWA + OFFLINE)
    ============================================================================ */
 
-const CACHE_NAME = "danny-go-v2";
+const CACHE_NAME = "danny-go-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./game.js",
+  "./glow-genius.js",
   "./hub.js",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
@@ -22,6 +23,22 @@ const CORE_ASSETS = [
   "./assets/danny-run-3.png",
   "./assets/danny-run-4.png",
   "./assets/danny-run-5.png",
+  "./assets/danny-glow-idle.png",
+  "./assets/danny-glow-hit.png",
+  "./assets/danny-glow-groove-0.png",
+  "./assets/danny-glow-groove-1.png",
+  "./assets/danny-glow-groove-2.png",
+  "./assets/danny-glow-groove-3.png",
+  "./assets/danny-glow-windup-l.png",
+  "./assets/danny-glow-windup-r.png",
+  "./assets/danny-glow-hit-l.png",
+  "./assets/danny-glow-hit-r.png",
+  "./assets/danny-glow-hit-c.png",
+  "./assets/danny-glow-cheer.png",
+  "./assets/characters/pap-pap.png",
+  "./assets/characters/bearhead.svg",
+  "./assets/characters/mindy-mango.svg",
+  "./assets/characters/gerald.svg",
   "./assets/characters/urso.svg",
   "./assets/characters/sabre.svg",
   "./assets/characters/dino.svg",

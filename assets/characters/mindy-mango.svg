@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" fill="none">
+  <defs>
+    <linearGradient id="mm-hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="mm-dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Back Hair Puffs -->
+  <circle cx="64" cy="78" r="26" fill="url(#mm-hair)" stroke="#5c2408" stroke-width="5"/>
+  <circle cx="156" cy="78" r="26" fill="url(#mm-hair)" stroke="#5c2408" stroke-width="5"/>
+
+  <!-- Dancing Arms -->
+  <path d="M78 144 C50 132 38 110 30 92" stroke="#fbd3b6" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="28" cy="88" r="10" fill="#fbd3b6" stroke="#5c2408" stroke-width="4"/>
+  <path d="M142 144 C172 132 184 110 192 92" stroke="#fbd3b6" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="194" cy="88" r="10" fill="#fbd3b6" stroke="#5c2408" stroke-width="4"/>
+
+  <!-- Legs & Shoes -->
+  <path d="M94 196 L86 232" stroke="#fbd3b6" stroke-width="15" stroke-linecap="round"/>
+  <path d="M126 196 L138 232" stroke="#fbd3b6" stroke-width="15" stroke-linecap="round"/>
+  <ellipse cx="79" cy="238" rx="19" ry="11" fill="#ec4899" stroke="#5c2408" stroke-width="4"/>
+  <ellipse cx="145" cy="238" rx="19" ry="11" fill="#ec4899" stroke="#5c2408" stroke-width="4"/>
+
+  <!-- Tropical Mango Dress -->
+  <path d="M80 132 L140 132 L158 202 Q110 214 62 202 Z" fill="url(#mm-dress)" stroke="#5c2408" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M74 176 Q110 188 146 176" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <!-- Cute leaf bow at waist -->
+  <ellipse cx="110" cy="148" rx="12" ry="7" fill="#22c55e" stroke="#14532d" stroke-width="3"/>
+
+  <!-- Head -->
+  <circle cx="110" cy="84" r="44" fill="#fbd3b6" stroke="#5c2408" stroke-width="5"/>
+  <!-- Bangs -->
+  <path d="M68 78 C72 40 148 40 152 78 C136 62 122 58 110 66 C98 58 84 62 68 78 Z" fill="url(#mm-hair)" stroke="#5c2408" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Cute Green Mango Leaf Bow on top -->
+  <path d="M110 42 C96 22 78 24 84 38 C90 48 104 46 110 42 Z" fill="#ec4899" stroke="#5c2408" stroke-width="3.5"/>
+  <path d="M110 42 C124 22 142 24 136 38 C130 48 116 46 110 42 Z" fill="#ec4899" stroke="#5c2408" stroke-width="3.5"/>
+  <circle cx="110" cy="41" r="6" fill="#fde047" stroke="#5c2408" stroke-width="3"/>
+
+  <!-- Eyes -->
+  <circle cx="93" cy="86" r="8.5" fill="#ffffff" stroke="#5c2408" stroke-width="3"/>
+  <circle cx="94" cy="86" r="4.5" fill="#3b1f0b"/>
+  <circle cx="96" cy="84" r="1.8" fill="#ffffff"/>
+  <circle cx="127" cy="86" r="8.5" fill="#ffffff" stroke="#5c2408" stroke-width="3"/>
+  <circle cx="126" cy="86" r="4.5" fill="#3b1f0b"/>
+  <circle cx="128" cy="84" r="1.8" fill="#ffffff"/>
+  <!-- Cheeks & Big Happy Smile -->
+  <ellipse cx="80" cy="98" rx="7" ry="4.5" fill="#fb7185" opacity="0.6"/>
+  <ellipse cx="140" cy="98" rx="7" ry="4.5" fill="#fb7185" opacity="0.6"/>
+  <path d="M95 102 Q110 118 125 102 Z" fill="#ef4444" stroke="#5c2408" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M98 103 Q110 108 122 103" fill="#ffffff"/>
+</svg>

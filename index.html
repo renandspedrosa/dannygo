@@ -107,16 +107,28 @@
           <p class="game-card-skill">🃏 Atenção e Pares</p>
         </div>
       </button>
+
+      <!-- Jogo 5: Glow Genius! (Bastões de Luz) -->
+      <button type="button" class="game-card card-glow" data-game="glow">
+        <div class="game-card-art">
+          <img src="./assets/danny-glow-hit.png" alt="Danny Go com bastões de luz" class="card-danny-img" />
+          <span class="card-badge-emoji" aria-hidden="true">✨</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Glow Genius!</h2>
+          <p class="game-card-skill">🎵 Bastões de Luz e Ritmo</p>
+        </div>
+      </button>
     </main>
 
     <footer class="menu-footer">
       <div class="menu-parade" aria-hidden="true">
+        <img src="./assets/characters/pap-pap.png" alt="Pap Pap" />
+        <img src="./assets/characters/bearhead.svg" alt="Bearhead" />
+        <img src="./assets/characters/mindy-mango.svg" alt="Mindy Mango" />
+        <img src="./assets/characters/gerald.svg" alt="Gerald" />
         <img src="./assets/characters/urso.svg" alt="" />
-        <img src="./assets/characters/sabre.svg" alt="" />
         <img src="./assets/characters/dino.svg" alt="" />
-        <img src="./assets/characters/tubarao.svg" alt="" />
-        <img src="./assets/characters/robo.svg" alt="" />
-        <img src="./assets/characters/foguete.svg" alt="" />
       </div>
       <p>Feito com carinho para 3 aninhos 💛 Toque em qualquer jogo para brincar!</p>
     </footer>
@@ -375,6 +387,171 @@
     </main>
   </div>
 
+  <!-- ==================== JOGO 5: GLOW GENIUS! (BASTÕES DE LUZ) ==================== -->
+  <div id="game-glow" class="screen edu-screen edu-glow hidden">
+    <div class="glow-bg-grid" aria-hidden="true"></div>
+    <div class="glow-spotlights" aria-hidden="true"></div>
+
+    <header class="edu-hud glow-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill glow-pill" title="Rodada atual">
+          <span class="pill-icon" aria-hidden="true">🎵</span>
+          <span id="glow-round" class="pill-number">0</span>
+        </div>
+        <div class="score-pill glow-pill" title="Recorde de sequência">
+          <span class="pill-icon" aria-hidden="true">🏆</span>
+          <span id="glow-best" class="pill-number">0</span>
+        </div>
+        <div class="score-pill glow-pill" title="Estrelas neon">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="glow-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-hud-right">
+        <button id="glow-btn-replay-seq" class="icon-btn" type="button" title="Ver sequência de novo" aria-label="Ver sequência de novo">🔁</button>
+        <button id="glow-btn-speed" class="icon-btn" type="button" title="Velocidade: Devagar" aria-label="Trocar velocidade">
+          <span id="glow-speed-icon">🐢</span>
+        </button>
+        <button id="glow-btn-mode" class="icon-btn" type="button" title="Modo Livre (Kids)" aria-label="Trocar modo de jogo">
+          <span id="glow-mode-icon">♾️</span>
+        </button>
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="glow-stage" class="glow-stage">
+      <!-- Status + Sequência de pontinhos -->
+      <div class="glow-top-bar">
+        <div id="glow-status-pill" class="glow-status-pill tone-watch" aria-live="polite">
+          <span id="glow-status-text">✨ Aperte JOGAR para começar a festa neon!</span>
+        </div>
+        <div id="glow-progress-dots" class="glow-progress-dots" aria-hidden="true"></div>
+      </div>
+
+      <!-- Arena Neon: Danny Go atrás + 4 Formas na frente como uma bateria neon -->
+      <div class="glow-arena glow-drumkit">
+        <div id="glow-beam-layer" class="glow-fx-layer" aria-hidden="true"></div>
+        <div id="glow-spark-layer" class="glow-fx-layer" aria-hidden="true"></div>
+
+        <!-- Danny Go atrás tocando os bastões como baquetas -->
+        <div id="glow-danny-wrap" class="glow-danny-wrap">
+          <div class="glow-danny-halo" aria-hidden="true"></div>
+          <img id="glow-danny-img" src="./assets/danny-glow-idle.png" alt="Danny Go segurando bastões de luz" class="glow-danny-img" />
+        </div>
+
+        <!-- Rack de Bateria Neon na frente (4 Formas em arco) -->
+        <div class="glow-drum-rack" role="group" aria-label="Bateria de formas neon">
+          <!-- Forma 1: Círculo Neon (Ciano) -->
+          <button type="button" class="glow-pad pad-circle drum-0" data-shape="circle" aria-label="Círculo Neon">
+            <span class="drum-ripple" aria-hidden="true"></span>
+            <svg viewBox="0 0 120 120" class="glow-shape-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
+            </svg>
+            <span class="glow-pad-label">CÍRCULO</span>
+            <span class="glow-pad-key">1</span>
+          </button>
+
+          <!-- Forma 2: Triângulo Neon (Verde) -->
+          <button type="button" class="glow-pad pad-triangle drum-1" data-shape="triangle" aria-label="Triângulo Neon">
+            <span class="drum-ripple" aria-hidden="true"></span>
+            <svg viewBox="0 0 120 120" class="glow-shape-svg" aria-hidden="true">
+              <polygon points="60,16 106,98 14,98" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" />
+            </svg>
+            <span class="glow-pad-label">TRIÂNGULO</span>
+            <span class="glow-pad-key">2</span>
+          </button>
+
+          <!-- Forma 3: Quadrado Neon (Magenta) -->
+          <button type="button" class="glow-pad pad-square drum-2" data-shape="square" aria-label="Quadrado Neon">
+            <span class="drum-ripple" aria-hidden="true"></span>
+            <svg viewBox="0 0 120 120" class="glow-shape-svg" aria-hidden="true">
+              <rect x="20" y="20" width="80" height="80" rx="14" fill="none" stroke="currentColor" stroke-width="12" />
+            </svg>
+            <span class="glow-pad-label">QUADRADO</span>
+            <span class="glow-pad-key">3</span>
+          </button>
+
+          <!-- Forma 4: Estrela Neon (Amarelo) -->
+          <button type="button" class="glow-pad pad-star drum-3" data-shape="star" aria-label="Estrela Neon">
+            <span class="drum-ripple" aria-hidden="true"></span>
+            <svg viewBox="0 0 120 120" class="glow-shape-svg" aria-hidden="true">
+              <polygon points="60,12 73,44 108,46 81,68 90,102 60,83 30,102 39,68 12,46 47,44" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" />
+            </svg>
+            <span class="glow-pad-label">ESTRELA</span>
+            <span class="glow-pad-key">4</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Turma do Danny Go dançando na pista -->
+      <div class="glow-crew-bar" aria-label="Turma do Danny Go dançando">
+        <div class="glow-crew-member" data-crew="pap-pap">
+          <img src="./assets/characters/pap-pap.png" alt="Pap Pap" />
+          <span>Pap Pap</span>
+        </div>
+        <div class="glow-crew-member" data-crew="bearhead">
+          <img src="./assets/characters/bearhead.svg" alt="Bearhead" />
+          <span>Bearhead</span>
+        </div>
+        <div class="glow-crew-member" data-crew="mindy-mango">
+          <img src="./assets/characters/mindy-mango.svg" alt="Mindy Mango" />
+          <span>Mindy Mango</span>
+        </div>
+        <div class="glow-crew-member" data-crew="gerald">
+          <img src="./assets/characters/gerald.svg" alt="Gerald" />
+          <span>Gerald</span>
+        </div>
+      </div>
+
+      <!-- Tela Inicial do Glow Genius -->
+      <div id="glow-start-overlay" class="overlay glow-overlay">
+        <div class="overlay-card glow-overlay-card">
+          <div class="sticker-showcase">
+            <img src="./assets/danny-glow-hit.png" alt="Danny Go com bastões de luz" class="hero-sticker" />
+          </div>
+          <h1 class="game-title">
+            <span class="title-glow-neon">GLOW GENIUS!</span>
+            <span class="title-glow-sub">Bastões de Luz 🎵</span>
+          </h1>
+          <p class="glow-hint">
+            Ouça a música <strong>Glow in the Dark</strong>, decore a sequência de formas que piscam e bata com os bastões de luz!
+          </p>
+          <p id="glow-music-loading" class="glow-loading hidden">🎧 Carregando a música...</p>
+          <button id="glow-btn-play" class="play-btn glow-play-btn" type="button">
+            ✨ JOGAR AGORA!
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela de Fim de Jogo (Modo Desafio) -->
+      <div id="glow-gameover-overlay" class="overlay glow-overlay hidden">
+        <div class="overlay-card glow-overlay-card">
+          <img src="./assets/danny-glow-idle.png" alt="Danny Go sorrindo" class="hero-sticker small" />
+          <h2 class="title-glow-neon">SHOW DE LUZES! 🎉</h2>
+          <div class="gameover-stats">
+            <div class="stat-box glow-stat-box">
+              <span class="stat-emoji">🎵</span>
+              <span id="glow-final-round" class="stat-num">0</span>
+              <span class="stat-label">Sequência</span>
+            </div>
+            <div class="stat-box glow-stat-box">
+              <span class="stat-emoji">🏆</span>
+              <span id="glow-final-best" class="stat-num">0</span>
+              <span class="stat-label">Recorde</span>
+            </div>
+          </div>
+          <button id="glow-btn-restart" class="play-btn glow-play-btn" type="button">
+            🔄 DANÇAR DE NOVO!
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
   <!-- Install App Guide Overlay (iPhone / Safari & fallback) -->
   <div id="install-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="overlay-card install-card">
@@ -396,6 +573,7 @@
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
 
   <script src="./game.js"></script>
+  <script src="./glow-genius.js"></script>
   <script src="./hub.js"></script>
 </body>
 </html>
