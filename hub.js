@@ -803,15 +803,27 @@
     const winOverlay = document.getElementById("memory-win-overlay");
     const playAgainBtn = document.getElementById("memory-btn-play-again");
     const restartBtn = document.getElementById("memory-btn-restart");
-    const pairBtns = document.querySelectorAll("[data-memory-pairs]");
+    const minusBtn = document.getElementById("memory-btn-minus");
+    const plusBtn = document.getElementById("memory-btn-plus");
+    const cardCountEl = document.getElementById("memory-card-count");
 
-    let pairCount = 3;
+    const MIN_PAIRS = 2; // 4 cartas
+    const DEFAULT_PAIRS = 3; // 6 cartas (padrão)
+    const MAX_PAIRS = CARD_DECK.length; // 16 cartas
+
+    let pairCount = DEFAULT_PAIRS;
     let stars = 0;
     let firstCard = null;
     let secondCard = null;
     let busy = false;
     let matchedPairs = 0;
     let flipTimer = null;
+
+    function updateStepperUI() {
+      if (cardCountEl) cardCountEl.textContent = `🃏 ${pairCount * 2} cartas`;
+      if (minusBtn) minusBtn.disabled = pairCount <= MIN_PAIRS;
+      if (plusBtn) plusBtn.disabled = pairCount >= MAX_PAIRS;
+    }
 
     function buildBoard() {
       clearTimeout(flipTimer);
@@ -821,6 +833,7 @@
       matchedPairs = 0;
       winOverlay.classList.add("hidden");
       feedbackEl.textContent = "Vire duas cartinhas iguais! 👆";
+      updateStepperUI();
 
       gridEl.className = `memory-grid pairs-${pairCount}`;
       const chosen = shuffle(CARD_DECK).slice(0, pairCount);
@@ -905,14 +918,23 @@
       }
     }
 
-    pairBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        pairCount = Number(btn.dataset.memoryPairs) || 3;
-        pairBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    if (minusBtn) {
+      minusBtn.addEventListener("click", () => {
+        if (pairCount <= MIN_PAIRS) return;
+        pairCount--;
         HubAudio.pop();
         buildBoard();
       });
-    });
+    }
+
+    if (plusBtn) {
+      plusBtn.addEventListener("click", () => {
+        if (pairCount >= MAX_PAIRS) return;
+        pairCount++;
+        HubAudio.pop();
+        buildBoard();
+      });
+    }
 
     restartBtn.addEventListener("click", () => {
       HubAudio.pop();

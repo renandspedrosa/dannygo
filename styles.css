@@ -1329,12 +1329,67 @@ body {
 }
 
 /* ==================== MEMÓRIA DO DANNY ==================== */
+.memory-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  padding: 4px 6px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14);
+}
+
+.stepper-btn {
+  appearance: none;
+  font-family: inherit;
+  width: clamp(32px, 7.5vw, 40px);
+  height: clamp(32px, 7.5vw, 40px);
+  border-radius: 50%;
+  border: none;
+  background: var(--teal);
+  color: #ffffff;
+  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--teal-dark);
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.stepper-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.94);
+}
+
+.stepper-btn:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: default;
+}
+
+.stepper-value {
+  font-weight: 700;
+  font-size: clamp(0.85rem, 2.6vw, 1.05rem);
+  color: #0f172a;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
 .memory-grid {
   width: 100%;
   max-width: 720px;
   display: grid;
-  gap: clamp(10px, 2.5vw, 18px);
+  gap: clamp(8px, 2.2vw, 16px);
   perspective: 900px;
+}
+
+.memory-grid.pairs-2 {
+  max-width: 480px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .memory-grid.pairs-3 {
@@ -1343,6 +1398,37 @@ body {
 
 .memory-grid.pairs-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.memory-grid.pairs-5 {
+  max-width: 820px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.memory-grid.pairs-6,
+.memory-grid.pairs-7,
+.memory-grid.pairs-8 {
+  max-width: 680px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.memory-grid.pairs-6 .mem-card {
+  max-height: 20vh;
+}
+
+.memory-grid.pairs-7 .mem-card,
+.memory-grid.pairs-8 .mem-card {
+  max-height: 15.5vh;
+}
+
+.memory-grid.pairs-7 .mem-back .mem-emoji,
+.memory-grid.pairs-8 .mem-back .mem-emoji {
+  font-size: clamp(1.8rem, 5.2vw, 2.8rem);
+}
+
+.memory-grid.pairs-7 .mem-back .mem-label,
+.memory-grid.pairs-8 .mem-back .mem-label {
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
 }
 
 .mem-card {
@@ -1437,7 +1523,8 @@ body {
     border-radius: 22px;
     padding: 12px 6px;
   }
-  .memory-grid.pairs-4 {
+  .memory-grid.pairs-4,
+  .memory-grid.pairs-5 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
   }
