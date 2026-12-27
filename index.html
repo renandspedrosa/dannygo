@@ -119,10 +119,24 @@
           <p class="game-card-skill">🎵 Bastões de Luz e Ritmo</p>
         </div>
       </button>
+
+      <!-- Jogo 6: Fuga da Lava! (Danny Go & Kent no Barco) -->
+      <button type="button" class="game-card card-lava" data-game="lava">
+        <div class="game-card-art card-duo-art">
+          <img src="./assets/danny-run-0.png" alt="Danny Go" class="card-danny-img duo-left" />
+          <img src="./assets/kent-elephant.png" alt="Kent o Elefante" class="card-danny-img duo-right" />
+          <span class="card-badge-emoji" aria-hidden="true">🌋</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Fuga da Lava!</h2>
+          <p class="game-card-skill">🚤 Danny &amp; Kent no Barco</p>
+        </div>
+      </button>
     </main>
 
     <footer class="menu-footer">
       <div class="menu-parade" aria-hidden="true">
+        <img src="./assets/kent-elephant.png" alt="Kent o Elefante" />
         <img src="./assets/characters/pap-pap.png" alt="Pap Pap" />
         <img src="./assets/characters/bearhead.svg" alt="Bearhead" />
         <img src="./assets/characters/mindy-mango.svg" alt="Mindy Mango" />
@@ -552,6 +566,119 @@
     </main>
   </div>
 
+  <!-- ==================== JOGO 6: FUGA DA LAVA! (DANNY GO & KENT NO BARCO) ==================== -->
+  <div id="game-lava" class="app screen lava-screen hidden">
+    <header class="hud" aria-label="Placar e controles da Fuga da Lava">
+      <div class="hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">
+          🏠
+        </button>
+        <div class="score-pill" title="Estrelas coletadas">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="lava-stars" class="pill-number">0</span>
+        </div>
+        <div class="jump-pill" title="Distância percorrida">
+          <span class="pill-icon" aria-hidden="true">🚤</span>
+          <span id="lava-dist" class="pill-number">0m</span>
+        </div>
+        <div id="lava-hearts-pill" class="hearts-pill hidden" aria-label="Vidas">
+          <span id="lava-hearts-value">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <!-- Barra de Água / Turbo do Kent -->
+      <div class="party-meter-wrap lava-turbo-meter" title="Turbo de Água do Kent">
+        <span class="party-icon" aria-hidden="true">🐘</span>
+        <div class="party-meter">
+          <div id="lava-turbo-fill" class="lava-turbo-fill"></div>
+        </div>
+        <span class="party-icon" aria-hidden="true">💦</span>
+      </div>
+
+      <div class="hud-right">
+        <button id="lava-btn-speed" class="icon-btn" type="button" title="Velocidade: Devagar" aria-label="Trocar velocidade">
+          <span id="lava-speed-icon">🐢</span>
+        </button>
+        <button id="lava-btn-mode" class="icon-btn" type="button" title="Modo Livre (Kids)" aria-label="Trocar modo de jogo">
+          <span id="lava-mode-icon">♾️</span>
+        </button>
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="lava-canvas" aria-label="Jogo do Danny Go e Kent o Elefante fugindo da lava no barco"></canvas>
+
+      <div id="lava-party-banner" class="party-banner hidden" aria-live="polite">
+        💦 TURBO DO KENT! 🐘
+      </div>
+
+      <!-- Tela Inicial -->
+      <div id="lava-start-overlay" class="overlay">
+        <div class="overlay-card lava-overlay-card">
+          <div class="sticker-showcase duo-showcase">
+            <img src="./assets/danny-run-0.png" alt="Danny Go" class="hero-sticker duo-sticker" />
+            <img src="./assets/kent-elephant.png" alt="Kent o Elefante" class="hero-sticker duo-sticker" />
+          </div>
+          <h1 class="game-title">
+            <span class="title-lava">FUGA DA LAVA!</span>
+            <span class="title-sub">Danny Go &amp; Kent no Barco 🚤</span>
+          </h1>
+          <p class="game-hint">
+            Desvie das pedras com <kbd>↑</kbd> <kbd>↓</kbd> ou <strong>toque no rio</strong>! Colete 💧 gotinhas para o <strong>Turbo do Kent</strong>!
+          </p>
+          <button id="lava-btn-play" class="play-btn lava-play-btn" type="button">
+            🌋 FUGIR DA LAVA!
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela de Fim de Jogo (Modo 3 Vidas) -->
+      <div id="lava-gameover-overlay" class="overlay hidden">
+        <div class="overlay-card lava-overlay-card">
+          <div class="sticker-showcase duo-showcase">
+            <img src="./assets/danny-jump.png" alt="Danny Go" class="hero-sticker small duo-sticker" />
+            <img src="./assets/kent-elephant.png" alt="Kent o Elefante" class="hero-sticker small duo-sticker" />
+          </div>
+          <h2 class="gameover-title">QUE AVENTURA! 🌋</h2>
+          <div class="gameover-stats">
+            <div class="stat-box">
+              <span class="stat-emoji">⭐</span>
+              <span id="lava-final-stars" class="stat-num">0</span>
+              <span class="stat-label">Estrelas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-emoji">🚤</span>
+              <span id="lava-final-dist" class="stat-num">0m</span>
+              <span class="stat-label">Distância</span>
+            </div>
+          </div>
+          <button id="lava-btn-replay" class="play-btn lava-play-btn" type="button">
+            🔄 REMAR DE NOVO!
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controles Gigantes (Celular, Tablet e PC) -->
+    <footer class="controls-bar lava-controls-bar">
+      <button id="lava-btn-up" class="lava-ctrl-btn lava-dir-btn" type="button" aria-label="Subir barco">
+        <span>⬆️</span>
+        <span class="lava-ctrl-label">SUBIR</span>
+      </button>
+      <button id="lava-btn-turbo" class="lava-ctrl-btn lava-turbo-btn" type="button" aria-label="Turbo de água do Kent">
+        <span>💦</span>
+        <span class="lava-ctrl-label">TURBO DO KENT!</span>
+      </button>
+      <button id="lava-btn-down" class="lava-ctrl-btn lava-dir-btn" type="button" aria-label="Descer barco">
+        <span>⬇️</span>
+        <span class="lava-ctrl-label">DESCER</span>
+      </button>
+    </footer>
+  </div>
+
   <!-- Install App Guide Overlay (iPhone / Safari & fallback) -->
   <div id="install-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="overlay-card install-card">
@@ -574,6 +701,7 @@
 
   <script src="./game.js"></script>
   <script src="./glow-genius.js"></script>
+  <script src="./lava-boat.js"></script>
   <script src="./hub.js"></script>
 </body>
 </html>

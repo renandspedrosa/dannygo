@@ -366,6 +366,9 @@
       if (window.DannyGlowGame && typeof window.DannyGlowGame.setSoundEnabled === "function") {
         window.DannyGlowGame.setSoundEnabled(enabled);
       }
+      if (window.DannyLavaBoatGame && typeof window.DannyLavaBoatGame.setSoundEnabled === "function") {
+        window.DannyLavaBoatGame.setSoundEnabled(enabled);
+      }
     }
 
     function toggle() {
@@ -993,6 +996,7 @@
     count: document.getElementById("game-count"),
     memory: document.getElementById("game-memory"),
     glow: document.getElementById("game-glow"),
+    lava: document.getElementById("game-lava"),
   };
 
   let activeScreen = "menu";
@@ -1006,6 +1010,7 @@
     if (activeScreen === "count") CountGame.exit();
     if (activeScreen === "memory") MemoryGame.exit();
     if (activeScreen === "glow" && window.DannyGlowGame) window.DannyGlowGame.exit();
+    if (activeScreen === "lava" && window.DannyLavaBoatGame) window.DannyLavaBoatGame.exit();
 
     Object.entries(screens).forEach(([key, el]) => {
       if (el) el.classList.toggle("hidden", key !== name);
@@ -1019,6 +1024,7 @@
     if (name === "count") CountGame.enter();
     if (name === "memory") MemoryGame.enter();
     if (name === "glow" && window.DannyGlowGame) window.DannyGlowGame.enter();
+    if (name === "lava" && window.DannyLavaBoatGame) window.DannyLavaBoatGame.enter();
   }
 
   // Menu game cards
