@@ -71,7 +71,7 @@
     sprites.kentReady = true;
   };
 
-  sprites.danny.src = "./assets/danny-run-0.png";
+  sprites.danny.src = "./assets/danny-boat.png";
   sprites.dannyCheer.src = "./assets/danny-jump.png";
   sprites.kent.src = "./assets/kent-elephant.png";
 
@@ -300,7 +300,7 @@
     boatTargetY: 240,
     boatVy: 0,
     boatTilt: 0,
-    boatXRatio: 0.36,
+    boatXRatio: 0.4,
     boatHitTimer: 0,
     invulnTimer: 0,
     shieldTimer: 0,
@@ -698,8 +698,8 @@
     }
 
     // Update obstacles & check collision
-    const boatHitRx = 42;
-    const boatHitRy = 22;
+    const boatHitRx = 52;
+    const boatHitRy = 25;
 
     for (let i = state.obstacles.length - 1; i >= 0; i--) {
       const o = state.obstacles[i];
@@ -815,7 +815,7 @@
   // -------------------- RENDERING --------------------
   function getLavaFrontX() {
     const minX = Math.max(46, W * 0.08);
-    const maxX = Math.max(100, getBoatX() - 68);
+    const maxX = Math.max(100, getBoatX() - 96);
     return minX + (maxX - minX) * state.lavaDanger;
   }
 
@@ -1138,13 +1138,13 @@
       ctx.globalAlpha = 0.6;
     }
 
-    const scale = Math.max(0.76, Math.min(1.08, H / 480));
+    const scale = Math.max(1.05, Math.min(1.52, H / 345));
     ctx.scale(scale, scale);
 
     // Water shadow under boat
     ctx.fillStyle = "rgba(12, 74, 110, 0.35)";
     ctx.beginPath();
-    ctx.ellipse(2, 28, 72, 14, 0, 0, Math.PI * 2);
+    ctx.ellipse(2, 28, 78, 15, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // --- BACK RIM OF BOAT (behind characters) ---
@@ -1152,10 +1152,10 @@
     ctx.strokeStyle = "#451a03";
     ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(-64, 0);
-    ctx.quadraticCurveTo(0, -10, 68, -2);
-    ctx.lineTo(54, 18);
-    ctx.lineTo(-54, 18);
+    ctx.moveTo(-72, 0);
+    ctx.quadraticCurveTo(0, -10, 76, -2);
+    ctx.lineTo(60, 18);
+    ctx.lineTo(-60, 18);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
@@ -1165,47 +1165,47 @@
     ctx.strokeStyle = "#78350f";
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(-58, 2);
-    ctx.lineTo(-64, -44);
+    ctx.moveTo(-66, 2);
+    ctx.lineTo(-72, -46);
     ctx.stroke();
     ctx.fillStyle = "#facc15";
     ctx.strokeStyle = "#b45309";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(-64, -44);
-    ctx.quadraticCurveTo(-80, -40 + flagWave, -92, -36 + flagWave);
-    ctx.lineTo(-63, -26);
+    ctx.moveTo(-72, -46);
+    ctx.quadraticCurveTo(-88, -42 + flagWave, -100, -38 + flagWave);
+    ctx.lineTo(-71, -28);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // --- DANNY GO (back-left seat, paddling!) ---
+    // --- DANNY GO (back-left seat, standing steady & pointing ahead!) ---
     const dannyImg = state.turboTimer > 0 && sprites.dannyCheerReady ? sprites.dannyCheer : sprites.danny;
     if (sprites.dannyReady) {
-      const dH = 74;
+      const dH = 96;
       const dW = (dannyImg.naturalWidth / Math.max(1, dannyImg.naturalHeight)) * dH;
-      const dBounce = Math.abs(Math.sin(state.time * 8)) * -4;
+      const dBounce = Math.abs(Math.sin(state.time * 6.5)) * -3;
       ctx.save();
-      ctx.translate(-22, -26 + dBounce);
-      ctx.drawImage(dannyImg, -dW * 0.5, -dH * 0.52, dW, dH);
+      ctx.translate(-26, -30 + dBounce);
+      ctx.drawImage(dannyImg, -dW * 0.5, -dH * 0.56, dW, dH);
       ctx.restore();
     }
 
     // --- KENT THE ELEPHANT (front-right seat, cheering & spraying water!) ---
     if (sprites.kentReady) {
-      const kH = 76;
+      const kH = 92;
       const kW = (sprites.kent.naturalWidth / Math.max(1, sprites.kent.naturalHeight)) * kH;
-      const kBounce = Math.abs(Math.sin(state.time * 8 + 1.2)) * -5;
+      const kBounce = Math.abs(Math.sin(state.time * 7.5 + 1.2)) * -4.5;
       const kTilt = state.turboTimer > 0 ? -0.1 : 0.04;
       ctx.save();
-      ctx.translate(22, -26 + kBounce);
+      ctx.translate(26, -28 + kBounce);
       ctx.rotate(kTilt);
-      ctx.drawImage(sprites.kent, -kW * 0.5, -kH * 0.52, kW, kH);
+      ctx.drawImage(sprites.kent, -kW * 0.5, -kH * 0.54, kW, kH);
       ctx.restore();
     }
 
     // --- FRONT HULL OF BOAT (in front of their waists so they sit INSIDE the boat!) ---
-    const hullGrad = ctx.createLinearGradient(0, -2, 0, 30);
+    const hullGrad = ctx.createLinearGradient(0, -2, 0, 32);
     hullGrad.addColorStop(0, "#f59e0b");
     hullGrad.addColorStop(0.55, "#d97706");
     hullGrad.addColorStop(1, "#92400e");
@@ -1213,28 +1213,28 @@
     ctx.strokeStyle = "#451a03";
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(-66, -1);
-    ctx.quadraticCurveTo(0, 10, 76, -4); // curved bow pointing right
-    ctx.quadraticCurveTo(66, 26, 42, 28);
-    ctx.lineTo(-46, 28);
-    ctx.quadraticCurveTo(-64, 24, -66, -1);
+    ctx.moveTo(-74, -1);
+    ctx.quadraticCurveTo(0, 11, 86, -4); // curved bow pointing right
+    ctx.quadraticCurveTo(74, 28, 48, 30);
+    ctx.lineTo(-52, 30);
+    ctx.quadraticCurveTo(-72, 26, -74, -1);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     // Bright Teal Danny Go Racing Stripe on the boat!
     ctx.strokeStyle = "#18b8c8";
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 7.5;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(-54, 12);
-    ctx.quadraticCurveTo(4, 20, 62, 10);
+    ctx.moveTo(-60, 13);
+    ctx.quadraticCurveTo(4, 21, 70, 11);
     ctx.stroke();
 
     // Cute star emblem on the bow
     ctx.fillStyle = "#fef08a";
     ctx.beginPath();
-    ctx.arc(38, 12, 5.5, 0, Math.PI * 2);
+    ctx.arc(44, 13, 6, 0, Math.PI * 2);
     ctx.fill();
 
     // Animated Paddle!

@@ -2,7 +2,7 @@
    MUNDO DO DANNY GO! — SERVICE WORKER (PWA + OFFLINE)
    ============================================================================ */
 
-const CACHE_NAME = "danny-go-v5";
+const CACHE_NAME = "danny-go-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -36,6 +36,7 @@ const CORE_ASSETS = [
   "./assets/danny-glow-hit-r.png",
   "./assets/danny-glow-hit-c.png",
   "./assets/danny-glow-cheer.png",
+  "./assets/danny-boat.png",
   "./assets/kent-elephant.png",
   "./assets/music/chao-e-lava.mp3",
   "./assets/characters/pap-pap.png",
