@@ -21,6 +21,7 @@
       playVoice() {},
       stopSpeech() {},
       tone() {},
+      unlockMobileAudio() {},
     };
   }
 
@@ -186,14 +187,13 @@
 
     function playAnimalCall(animal, includeQuestion = false) {
       const a = audio();
-      a.stopSpeech();
+      a.unlockMobileAudio();
       if (animal.sfx) animal.sfx(a);
-      setTimeout(() => {
-        const text = includeQuestion
-          ? `${animal.speech} Que bicho faz ${animal.soundLabel}?`
-          : `${animal.name}! ${animal.speech}`;
-        a.speak(text);
-      }, 260);
+      const clipId = includeQuestion ? `ask-animal-${animal.id}` : `animal-${animal.id}`;
+      const fallback = includeQuestion
+        ? `${animal.speech} Que bicho faz ${animal.soundLabel}?`
+        : `${animal.name}! ${animal.speech}`;
+      a.playVoice(clipId, fallback);
     }
 
     function renderArt(animal) {
@@ -233,7 +233,7 @@
         choicesEl.appendChild(btn);
       });
 
-      audio().speak("Toque nos bichinhos para ouvir o som!");
+      audio().playVoice("animals-explore", "Toque nos bichinhos para ouvir o som!");
     }
 
     function nextRound() {
@@ -289,12 +289,10 @@
         btn.classList.add("correct");
         feedbackEl.textContent = `${randomPraise()} É o ${animal.name}: ${animal.soundLabel}`;
         a.success();
-        setTimeout(() => {
-          a.speak(`Isso aí! ${animal.name}! ${animal.speech}`);
-        }, 280);
+        a.playVoice(["praise-1", `animal-${animal.id}`], `Isso aí! ${animal.name}! ${animal.speech}`);
         celebrateDanny(dannyEl);
         spawnConfetti(22);
-        nextTimer = setTimeout(nextRound, 1950);
+        nextTimer = setTimeout(nextRound, 2100);
       } else {
         wrongAttempts++;
         btn.classList.remove("wrong");
@@ -312,7 +310,7 @@
     function replayCurrent() {
       audio().pop();
       if (mode === "explore") {
-        audio().speak("Toque nos bichinhos para ouvir o som!");
+        audio().playVoice("animals-explore", "Toque nos bichinhos para ouvir o som!");
       } else {
         soundBanner.classList.remove("animal-bounce");
         void soundBanner.offsetWidth;
@@ -378,6 +376,7 @@
     let wantBiggest = true;
     let expectedRank = 1;
     let currentSpeech = "";
+    let currentClip = "size-big";
     let locked = false;
     let wrongAttempts = 0;
     let nextTimer = null;
@@ -413,6 +412,7 @@
           ? "Toque no bem GRANDÃO! 🐘"
           : "Toque no bem PEQUENININHO! 🐭";
         currentSpeech = `Qual ${item.name} é o ${word.toLowerCase()}?`;
+        currentClip = wantBiggest ? "size-big" : "size-small";
         previewEl.innerHTML = previewBadge(wantBiggest ? "big" : "small");
 
         choicesEl.innerHTML = "";
@@ -435,6 +435,7 @@
         promptEl.textContent = `Toque do PEQUENO até o GRANDE! 📏`;
         feedbackEl.textContent = "Primeiro toque no bem PEQUENININHO! 1️⃣";
         currentSpeech = "Vamos colocar em ordem! Toque primeiro no menor, até chegar no maior!";
+        currentClip = "size-order";
         previewEl.innerHTML = previewBadge("order");
 
         choicesEl.innerHTML = "";
@@ -453,7 +454,7 @@
         });
       }
 
-      audio().speak(currentSpeech);
+      audio().playVoice(currentClip, currentSpeech);
     }
 
     function handleCompareTap(btn, isCorrect) {
@@ -502,11 +503,11 @@
 
         if (expectedRank === 1) {
           feedbackEl.textContent = "1! Pequeno! Agora toque no MÉDIO! 2️⃣";
-          a.speak("Pequeno! Agora o médio!");
+          a.playVoice("size-step-1", "Pequeno! Agora toque no médio!");
           expectedRank = 2;
         } else if (expectedRank === 2) {
           feedbackEl.textContent = "2! Médio! Agora toque no GRANDÃO! 3️⃣";
-          a.speak("Médio! Agora o grande!");
+          a.playVoice("size-step-2", "Médio! Agora toque no grande!");
           expectedRank = 3;
         } else {
           locked = true;
@@ -536,7 +537,7 @@
 
     bindBubbleReplay(speakBtn, () => {
       audio().pop();
-      audio().speak(currentSpeech);
+      audio().playVoice(currentClip, currentSpeech);
     });
 
     modeBtns.forEach((btn) => {
@@ -563,15 +564,15 @@
   const ShadowsGame = (() => {
     const FRIENDS = [
       { id: "dino", name: "Dinossauro", img: "./assets/characters/dino.svg", voice: "name-dino" },
-      { id: "kent", name: "Elefante Kent", img: "./assets/kent-elephant.png", voice: "" },
+      { id: "kent", name: "Elefante Kent", img: "./assets/kent-elephant.png", voice: "name-kent" },
       { id: "bear", name: "Urso", img: "./assets/characters/urso.svg", voice: "name-bear" },
       { id: "rocket", name: "Foguete", img: "./assets/characters/foguete.svg", voice: "name-rocket" },
       { id: "shark", name: "Tubarão", img: "./assets/characters/tubarao.svg", voice: "name-shark" },
       { id: "robot", name: "Robô", img: "./assets/characters/robo.svg", voice: "name-robot" },
       { id: "saber", name: "Sabre de Luz", img: "./assets/characters/sabre.svg", voice: "name-saber" },
       { id: "danny", name: "Danny Go", img: "./assets/danny-jump.png", voice: "name-danny" },
-      { id: "pap-pap", name: "Pap Pap", img: "./assets/characters/pap-pap.png", voice: "" },
-      { id: "bearhead", name: "Bearhead", img: "./assets/characters/bearhead.svg", voice: "" },
+      { id: "pap-pap", name: "Pap Pap", img: "./assets/characters/pap-pap.png", voice: "name-pappap" },
+      { id: "bearhead", name: "Bearhead", img: "./assets/characters/bearhead.svg", voice: "name-bearhead" },
     ];
 
     const starsEl = document.getElementById("shadows-stars");
@@ -624,7 +625,7 @@
         choicesEl.appendChild(btn);
       });
 
-      audio().speak("De quem é essa sombra?");
+      audio().playVoice("shadow-ask", "De quem é essa sombra?");
     }
 
     function handleTap(btn, friend, isCorrect) {
@@ -641,14 +642,10 @@
         targetNameEl.classList.remove("hidden");
         feedbackEl.textContent = `${randomPraise()} É o ${friend.name}!`;
         a.success();
-        if (friend.voice) {
-          a.playVoice(["praise-1", friend.voice], `Isso aí! É o ${friend.name}!`);
-        } else {
-          setTimeout(() => a.speak(`Isso aí! É o ${friend.name}!`), 240);
-        }
+        a.playVoice(["praise-1", friend.voice], `Isso aí! É o ${friend.name}!`);
         celebrateDanny(dannyEl);
         spawnConfetti(24);
-        nextTimer = setTimeout(nextRound, 1900);
+        nextTimer = setTimeout(nextRound, 1950);
       } else {
         wrongAttempts++;
         btn.classList.remove("wrong");
@@ -665,7 +662,7 @@
 
     bindBubbleReplay(speakBtn, () => {
       audio().pop();
-      audio().speak("De quem é essa sombra?");
+      audio().playVoice("shadow-ask", "De quem é essa sombra?");
     });
 
     return {
@@ -743,6 +740,7 @@
     let target = VOWELS[0];
     let lastLetter = "";
     let currentSpeech = "";
+    let currentClip = "ask-vowel-a";
     let locked = false;
     let wrongAttempts = 0;
     let nextTimer = null;
@@ -760,6 +758,7 @@
       promptEl.textContent = "Toque nas vogais A, E, I, O, U! 🔤";
       feedbackEl.textContent = "Cada letrinha tem um som e um amigo! 🎵";
       currentSpeech = "Toque nas vogais A, E, I, O, U para brincar!";
+      currentClip = "vowels-explore";
 
       choicesEl.className = "vowels-grid explore-vowels";
       choicesEl.innerHTML = "";
@@ -780,13 +779,13 @@
           btn.classList.add("animal-bounce");
           feedbackEl.textContent = `${v.letter} de ${v.word}! 🌟`;
           audio().countNote(v.note);
-          setTimeout(() => audio().speak(v.speech), 160);
+          audio().playVoice(`vowel-${v.letter.toLowerCase()}`, v.speech);
           celebrateDanny(dannyEl);
         });
         choicesEl.appendChild(btn);
       });
 
-      audio().speak(currentSpeech);
+      audio().playVoice(currentClip, currentSpeech);
     }
 
     function nextRound() {
@@ -809,6 +808,7 @@
       promptEl.textContent = `Ache a letra ${target.letter} de ${target.word}!`;
       feedbackEl.textContent = "Toque na letrinha certa! 👆";
       currentSpeech = `Ache a letra ${target.letter}, de ${target.word}!`;
+      currentClip = `ask-vowel-${target.letter.toLowerCase()}`;
       previewEl.innerHTML = `<span class="vowel-preview-badge" style="background:${target.bg};color:${target.color}">${target.letter}</span>`;
 
       choicesEl.className = "vowels-grid";
@@ -830,7 +830,7 @@
         choicesEl.appendChild(btn);
       });
 
-      audio().speak(currentSpeech);
+      audio().playVoice(currentClip, currentSpeech);
     }
 
     function handleChoice(btn, v, isCorrect) {
@@ -843,10 +843,10 @@
         btn.classList.add("correct");
         feedbackEl.textContent = `${randomPraise()} ${v.letter} de ${v.word}!`;
         a.success();
-        setTimeout(() => a.speak(`Isso aí! ${v.speech}`), 260);
+        a.playVoice(["praise-1", `vowel-${v.letter.toLowerCase()}`], `Isso aí! ${v.speech}`);
         celebrateDanny(dannyEl);
         spawnConfetti(22);
-        nextTimer = setTimeout(nextRound, 1850);
+        nextTimer = setTimeout(nextRound, 2000);
       } else {
         wrongAttempts++;
         btn.classList.remove("wrong");
@@ -863,7 +863,7 @@
 
     bindBubbleReplay(speakBtn, () => {
       audio().pop();
-      audio().speak(currentSpeech);
+      audio().playVoice(currentClip, currentSpeech);
     });
 
     modeBtns.forEach((btn) => {
