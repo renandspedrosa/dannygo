@@ -1101,11 +1101,282 @@
     };
   })();
 
+  // ==================== JOGO 12: LENDO COM O DANNY! (ALFABETIZAÇÃO) ====================
+  const ReadingGame = (() => {
+    const WORDS = [
+      { id: "pato", word: "PATO", emoji: "🦆", syls: [{ text: "PA", clip: "sil-pa" }, { text: "TO", clip: "sil-to" }] },
+      { id: "gato", word: "GATO", emoji: "🐱", syls: [{ text: "GA", clip: "sil-ga" }, { text: "TO", clip: "sil-to" }] },
+      { id: "bola", word: "BOLA", emoji: "⚽", syls: [{ text: "BO", clip: "sil-bo" }, { text: "LA", clip: "sil-la" }] },
+      { id: "casa", word: "CASA", emoji: "🏠", syls: [{ text: "CA", clip: "sil-ca" }, { text: "SA", clip: "sil-za" }] },
+      { id: "vaca", word: "VACA", emoji: "🐄", syls: [{ text: "VA", clip: "sil-va" }, { text: "CA", clip: "sil-ca" }] },
+      { id: "sapo", word: "SAPO", emoji: "🐸", syls: [{ text: "SA", clip: "sil-sa" }, { text: "PO", clip: "sil-po" }] },
+      { id: "dado", word: "DADO", emoji: "🎲", syls: [{ text: "DA", clip: "sil-da" }, { text: "DO", clip: "sil-do" }] },
+      { id: "pera", word: "PERA", emoji: "🍐", syls: [{ text: "PE", clip: "sil-pe" }, { text: "RA", clip: "sil-ra" }] },
+      { id: "uva", word: "UVA", emoji: "🍇", syls: [{ text: "U", clip: "sil-u" }, { text: "VA", clip: "sil-va" }] },
+      { id: "urso", word: "URSO", img: "./assets/characters/urso.svg", syls: [{ text: "UR", clip: "sil-ur" }, { text: "SO", clip: "sil-so" }] },
+      { id: "bolo", word: "BOLO", emoji: "🎂", syls: [{ text: "BO", clip: "sil-bo2" }, { text: "LO", clip: "sil-lo" }] },
+      { id: "fogo", word: "FOGO", emoji: "🔥", syls: [{ text: "FO", clip: "sil-fo" }, { text: "GO", clip: "sil-go" }] },
+      { id: "lua", word: "LUA", emoji: "🌙", syls: [{ text: "LU", clip: "sil-lu" }, { text: "A", clip: "sil-a" }] },
+      { id: "robo", word: "ROBÔ", img: "./assets/characters/robo.svg", syls: [{ text: "RO", clip: "sil-ro" }, { text: "BÔ", clip: "sil-bo2" }] },
+      { id: "dino", word: "DINO", img: "./assets/characters/dino.svg", syls: [{ text: "DI", clip: "sil-di" }, { text: "NO", clip: "sil-no" }] },
+      { id: "lobo", word: "LOBO", emoji: "🐺", syls: [{ text: "LO", clip: "sil-lo" }, { text: "BO", clip: "sil-bo2" }] },
+      { id: "foca", word: "FOCA", emoji: "🦭", syls: [{ text: "FO", clip: "sil-fo2" }, { text: "CA", clip: "sil-ca" }] },
+      { id: "lata", word: "LATA", emoji: "🥫", syls: [{ text: "LA", clip: "sil-la" }, { text: "TA", clip: "sil-ta" }] },
+      { id: "mala", word: "MALA", emoji: "🧳", syls: [{ text: "MA", clip: "sil-ma" }, { text: "LA", clip: "sil-la" }] },
+      { id: "cama", word: "CAMA", emoji: "🛏️", syls: [{ text: "CA", clip: "sil-ca" }, { text: "MA", clip: "sil-ma" }] },
+      { id: "pipa", word: "PIPA", emoji: "🪁", syls: [{ text: "PI", clip: "sil-pi" }, { text: "PA", clip: "sil-pa" }] },
+      { id: "vovo", word: "VOVÓ", emoji: "👵", syls: [{ text: "VO", clip: "sil-vo" }, { text: "VÓ", clip: "sil-vo2" }] },
+      { id: "bota", word: "BOTA", emoji: "👢", syls: [{ text: "BO", clip: "sil-bo" }, { text: "TA", clip: "sil-ta" }] },
+      { id: "copo", word: "COPO", emoji: "🥤", syls: [{ text: "CO", clip: "sil-co" }, { text: "PO", clip: "sil-po" }] },
+    ];
+
+    const starsEl = document.getElementById("reading-stars");
+    const dannyEl = document.getElementById("reading-danny");
+    const promptEl = document.getElementById("reading-prompt-text");
+    const feedbackEl = document.getElementById("reading-feedback");
+    const wordBoxEl = document.getElementById("reading-word-box");
+    const choicesEl = document.getElementById("reading-choices");
+    const speakBtn = document.getElementById("reading-btn-speak");
+    const modeBtns = document.querySelectorAll("[data-reading-mode]");
+
+    let mode = "read"; // "read" | "complete"
+    let stars = 0;
+    let target = WORDS[0];
+    let wordQueue = [];
+    let lastWordId = "";
+    let locked = false;
+    let wrongAttempts = 0;
+    let nextTimer = null;
+
+    function pickNextWord() {
+      if (wordQueue.length === 0) {
+        wordQueue = shuffle(WORDS);
+        if (wordQueue.length > 1 && wordQueue[0].id === lastWordId) {
+          wordQueue.push(wordQueue.shift());
+        }
+      }
+      const next = wordQueue.shift();
+      lastWordId = next.id;
+      return next;
+    }
+
+    function renderArt(item, cls = "read-pic") {
+      return item.img
+        ? `<img src="${item.img}" alt="${item.word}" class="${cls}" draggable="false" />`
+        : `<span class="${cls}-emoji" aria-hidden="true">${item.emoji}</span>`;
+    }
+
+    function nextRound() {
+      clearTimeout(nextTimer);
+      locked = false;
+      wrongAttempts = 0;
+
+      target = pickNextWord();
+
+      wordBoxEl.innerHTML = "";
+      choicesEl.innerHTML = "";
+
+      if (mode === "read") {
+        promptEl.textContent = "Leia a palavra e ache a figura! 📖";
+        feedbackEl.textContent = "Toque nos pedacinhos para ouvir cada sílaba! 👆";
+
+        // Interactive syllable tiles
+        const sylRow = document.createElement("div");
+        sylRow.className = "read-syl-row";
+        target.syls.forEach((syl, idx) => {
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = `read-syl-tile syl-color-${idx}`;
+          tile.textContent = syl.text;
+          tile.addEventListener("click", () => {
+            tile.classList.remove("animal-bounce");
+            void tile.offsetWidth;
+            tile.classList.add("animal-bounce");
+            audio().playVoice(syl.clip, syl.text);
+          });
+          sylRow.appendChild(tile);
+        });
+        wordBoxEl.appendChild(sylRow);
+
+        // 3 picture choices (no labels so the child practices reading!)
+        const others = shuffle(WORDS.filter((w) => w.id !== target.id)).slice(0, 2);
+        const options = shuffle([target, ...others]);
+
+        options.forEach((item) => {
+          const isCorrect = item.id === target.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card read-choice-card";
+          btn.dataset.correct = isCorrect ? "1" : "0";
+          btn.innerHTML = renderArt(item, "read-pic");
+          btn.setAttribute("aria-label", item.word);
+          btn.addEventListener("click", () => handleReadChoice(btn, isCorrect));
+          choicesEl.appendChild(btn);
+        });
+
+        audio().playVoice("read-ask-word", "Leia a palavra e toque na figura certa!");
+      } else {
+        // Mode "complete": show picture + [ ? ] + second syllable; pick the starting syllable!
+        promptEl.textContent = `Qual pedacinho começa ${target.word}? 🧩`;
+        feedbackEl.textContent = "Toque no pedacinho que falta! 👆";
+
+        const picBtn = document.createElement("button");
+        picBtn.type = "button";
+        picBtn.className = "read-clue-pic";
+        picBtn.innerHTML = renderArt(target, "read-clue-art");
+        picBtn.setAttribute("aria-label", `Ouvir ${target.word}`);
+        picBtn.addEventListener("click", () => {
+          picBtn.classList.remove("animal-bounce");
+          void picBtn.offsetWidth;
+          picBtn.classList.add("animal-bounce");
+          audio().playVoice(`word-${target.id}`, target.word);
+        });
+
+        const sylRow = document.createElement("div");
+        sylRow.className = "read-syl-row";
+
+        const blankTile = document.createElement("div");
+        blankTile.id = "reading-blank-tile";
+        blankTile.className = "read-syl-tile syl-blank";
+        blankTile.textContent = "?";
+
+        const secondSyl = target.syls[1];
+        const secondTile = document.createElement("button");
+        secondTile.type = "button";
+        secondTile.className = "read-syl-tile syl-color-1";
+        secondTile.textContent = secondSyl.text;
+        secondTile.addEventListener("click", () => {
+          secondTile.classList.remove("animal-bounce");
+          void secondTile.offsetWidth;
+          secondTile.classList.add("animal-bounce");
+          audio().playVoice(secondSyl.clip, secondSyl.text);
+        });
+
+        sylRow.append(blankTile, secondTile);
+        wordBoxEl.append(picBtn, sylRow);
+
+        // 3 distinct starting syllable choices
+        const correctSyl = target.syls[0];
+        const otherSyls = shuffle(
+          WORDS.map((w) => w.syls[0]).filter((s) => s.text !== correctSyl.text)
+        );
+        const uniqueOthers = [];
+        for (const s of otherSyls) {
+          if (!uniqueOthers.some((u) => u.text === s.text)) {
+            uniqueOthers.push(s);
+          }
+          if (uniqueOthers.length >= 2) break;
+        }
+        const sylOptions = shuffle([correctSyl, ...uniqueOthers]);
+
+        sylOptions.forEach((syl) => {
+          const isCorrect = syl.text === correctSyl.text;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card read-syl-choice";
+          btn.dataset.correct = isCorrect ? "1" : "0";
+          btn.innerHTML = `<span class="read-choice-text">${syl.text}</span>`;
+          btn.addEventListener("click", () => handleCompleteChoice(btn, syl, isCorrect));
+          choicesEl.appendChild(btn);
+        });
+
+        audio().playVoice(["read-ask-start", `word-${target.id}`], `Qual pedacinho começa ${target.word}?`);
+      }
+    }
+
+    function handleReadChoice(btn, isCorrect) {
+      if (locked) return;
+      const a = audio();
+      if (isCorrect) {
+        locked = true;
+        stars++;
+        starsEl.textContent = String(stars);
+        btn.classList.add("correct");
+        feedbackEl.textContent = `${randomPraise()} Você leu: ${target.word}! 🎉`;
+        a.success();
+        a.playVoice(["praise-1", `word-${target.id}`], `Isso aí! ${target.word}!`);
+        celebrateDanny(dannyEl);
+        spawnConfetti(26);
+        nextTimer = setTimeout(nextRound, 2000);
+      } else {
+        wrongAttempts++;
+        btn.classList.remove("wrong");
+        void btn.offsetWidth;
+        btn.classList.add("wrong");
+        feedbackEl.textContent = "Quase! Toque nas sílabas lá em cima para ler! 📖";
+        a.gentleOops();
+        if (wrongAttempts >= 2) {
+          const rightBtn = choicesEl.querySelector('[data-correct="1"]');
+          if (rightBtn) rightBtn.classList.add("hint-glow");
+        }
+      }
+    }
+
+    function handleCompleteChoice(btn, syl, isCorrect) {
+      if (locked) return;
+      const a = audio();
+      if (isCorrect) {
+        locked = true;
+        stars++;
+        starsEl.textContent = String(stars);
+        btn.classList.add("correct");
+        const blank = document.getElementById("reading-blank-tile");
+        if (blank) {
+          blank.textContent = syl.text;
+          blank.classList.remove("syl-blank");
+          blank.classList.add("syl-color-0", "animal-bounce");
+        }
+        feedbackEl.textContent = `${randomPraise()} ${target.syls[0].text}-${target.syls[1].text} = ${target.word}! 🎉`;
+        a.success();
+        a.playVoice(["praise-1", `word-${target.id}`], `Isso aí! ${target.word}!`);
+        celebrateDanny(dannyEl);
+        spawnConfetti(26);
+        nextTimer = setTimeout(nextRound, 2050);
+      } else {
+        wrongAttempts++;
+        btn.classList.remove("wrong");
+        void btn.offsetWidth;
+        btn.classList.add("wrong");
+        feedbackEl.textContent = `Esse faz "${syl.text}"! Tenta outro pedacinho! 😊`;
+        a.playVoice(syl.clip, syl.text);
+        if (wrongAttempts >= 2) {
+          const rightBtn = choicesEl.querySelector('[data-correct="1"]');
+          if (rightBtn) rightBtn.classList.add("hint-glow");
+        }
+      }
+    }
+
+    bindBubbleReplay(speakBtn, () => {
+      audio().pop();
+      audio().playVoice(`word-${target.id}`, target.word);
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.readingMode;
+        modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        audio().pop();
+        nextRound();
+      });
+    });
+
+    return {
+      enter() {
+        nextRound();
+      },
+      exit() {
+        clearTimeout(nextTimer);
+        audio().stopSpeech();
+      },
+    };
+  })();
+
   window.DannyEduGames = {
     animals: AnimalsGame,
     sizes: SizesGame,
     shadows: ShadowsGame,
     vowels: VowelsGame,
     math: MathGame,
+    reading: ReadingGame,
   };
 })();

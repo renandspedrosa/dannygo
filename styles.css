@@ -1,4 +1,4 @@
-:root {
+q:root {
   --teal: #18b8c8;
   --teal-dark: #0e8b9a;
   --yellow: #ffd43b;
@@ -2997,4 +2997,156 @@ body {
   .math-options {
     gap: 10px;
   }
+}
+
+/* ==================== JOGO 12: LENDO COM O DANNY! (ALFABETIZAÇÃO) ==================== */
+.card-reading {
+  position: relative;
+  background: linear-gradient(155deg, #2dd4bf 0%, #0d9488 55%, #0f766e 100%);
+}
+
+.card-mini-read {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.read-syl-chip {
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: clamp(1.2rem, 3.6vw, 1.7rem);
+  font-weight: 700;
+  box-shadow: 0 5px 0 rgba(15, 118, 110, 0.35);
+}
+
+.read-syl-chip.s1 {
+  color: #e11d48;
+  transform: rotate(-4deg);
+}
+
+.read-syl-chip.s2 {
+  color: #0284c7;
+  transform: rotate(4deg);
+}
+
+.edu-reading {
+  background: linear-gradient(180deg, #2dd4bf 0%, #99f6e4 52%, #fef08a 100%);
+}
+
+.reading-word-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 5px solid #ffffff;
+  border-radius: 30px;
+  padding: clamp(14px, 3vw, 24px) clamp(20px, 5vw, 40px);
+  box-shadow: 0 10px 0 rgba(15, 118, 110, 0.16), 0 14px 26px rgba(15, 23, 42, 0.14);
+}
+
+.read-syl-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.8vw, 20px);
+}
+
+.read-syl-tile {
+  appearance: none;
+  font-family: inherit;
+  min-width: clamp(82px, 20vw, 132px);
+  height: clamp(74px, 15vw, 110px);
+  padding: 0 16px;
+  border-radius: 24px;
+  border: 5px solid #ffffff;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(15, 23, 42, 0.18), 0 10px 18px rgba(15, 23, 42, 0.12);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.read-syl-tile:active {
+  transform: translateY(4px) scale(0.95);
+}
+
+.read-syl-tile.syl-color-0 {
+  background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(159, 18, 57, 0.4);
+}
+
+.read-syl-tile.syl-color-1 {
+  background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(7, 89, 133, 0.4);
+}
+
+.read-syl-tile.syl-blank {
+  background: #fef9c3;
+  border: 5px dashed #eab308;
+  color: #ca8a04;
+  cursor: default;
+  box-shadow: none;
+}
+
+.read-clue-pic {
+  appearance: none;
+  border: 4px solid #ccfbf1;
+  background: #f0fdfa;
+  border-radius: 24px;
+  width: clamp(88px, 20vw, 124px);
+  height: clamp(88px, 20vw, 124px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.14);
+}
+
+.read-clue-art {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.read-clue-art-emoji {
+  font-size: clamp(3rem, 9vw, 4.4rem);
+  line-height: 1;
+}
+
+.read-choice-card {
+  min-height: clamp(110px, 22vh, 175px);
+}
+
+.read-pic {
+  width: clamp(68px, 16vw, 112px);
+  height: clamp(68px, 16vw, 112px);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.16));
+}
+
+.read-pic-emoji {
+  font-size: clamp(3.2rem, 10vw, 5.2rem);
+  line-height: 1;
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.16));
+}
+
+.read-syl-choice {
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+  min-height: clamp(92px, 18vh, 140px);
+}
+
+.read-choice-text {
+  font-size: clamp(2.1rem, 7vw, 3.4rem);
+  font-weight: 700;
+  color: #0f766e;
+  letter-spacing: 2px;
 }

@@ -1002,6 +1002,7 @@
     shadows: document.getElementById("game-shadows"),
     vowels: document.getElementById("game-vowels"),
     math: document.getElementById("game-math"),
+    reading: document.getElementById("game-reading"),
   };
 
   let activeScreen = "menu";

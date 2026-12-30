@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+colo<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -213,6 +213,22 @@
         <div class="game-card-info">
           <h2 class="game-card-title">Somas do Danny!</h2>
           <p class="game-card-skill">➕ Somar e Tirar (até 5)</p>
+        </div>
+      </button>
+
+      <!-- Jogo 12: Lendo com o Danny! (Alfabetização 4-5 anos) -->
+      <button type="button" class="game-card card-reading" data-game="reading">
+        <span class="card-age-tag">4–5 anos</span>
+        <div class="game-card-art">
+          <div class="card-mini-read" aria-hidden="true">
+            <span class="read-syl-chip s1">PA</span>
+            <span class="read-syl-chip s2">TO</span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">📖</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Lendo com o Danny!</h2>
+          <p class="game-card-skill">📖 Leitura e Sílabas</p>
         </div>
       </button>
     </main>
@@ -966,6 +982,47 @@
       <div id="math-board" class="math-board" aria-label="Visualização da continha com personagens"></div>
 
       <div id="math-options" class="math-options" role="group" aria-label="Escolha o resultado"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 12: LENDO COM O DANNY! (ALFABETIZAÇÃO) ==================== -->
+  <div id="game-reading" class="screen edu-screen edu-reading hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="reading-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Modo de Leitura">
+        <button type="button" class="mode-pill active" data-reading-mode="read">📖 Ler Palavra</button>
+        <button type="button" class="mode-pill" data-reading-mode="complete">🧩 Completar</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage reading-stage">
+      <div class="danny-prompt-bar compact">
+        <img id="reading-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny small" />
+        <div class="speech-bubble">
+          <div class="speech-text-wrap">
+            <p id="reading-prompt-text" class="prompt-text">Leia a palavra e ache a figura! 📖</p>
+            <p id="reading-feedback" class="prompt-feedback">Toque nos pedacinhos para ouvir cada sílaba! 👆</p>
+          </div>
+          <button id="reading-btn-speak" class="speak-btn" type="button" title="Ouvir a palavra" aria-label="Ouvir a palavra">🗣️</button>
+        </div>
+      </div>
+
+      <div id="reading-word-box" class="reading-word-box" aria-label="Palavra em sílabas"></div>
+
+      <div id="reading-choices" class="choices-grid reading-choices" role="group" aria-label="Opções de leitura"></div>
     </main>
   </div>
 
