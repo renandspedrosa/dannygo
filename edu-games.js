@@ -1,4 +1,4 @@
-/* ============================================================================
+ /* ============================================================================
    MUNDO DO DANNY GO! — NOVOS JOGOS EDUCATIVOS (3 ANOS)
    7. Som dos Bichos!  8. Grande e Pequeno!  9. Ache a Sombra!  10. Vogais!
    ============================================================================ */
@@ -969,14 +969,16 @@
 
       let a = 1;
       let b = 1;
-      for (let tries = 0; tries < 8; tries++) {
+      for (let tries = 0; tries < 12; tries++) {
         if (mode === "add") {
-          a = 1 + Math.floor(Math.random() * 5);
-          b = 1 + Math.floor(Math.random() * 5);
+          // Contas simples até 5 (dedinhos de uma mão!)
+          a = 1 + Math.floor(Math.random() * 4); // 1..4
+          b = 1 + Math.floor(Math.random() * (5 - a)); // garante a + b <= 5
           answer = a + b;
         } else {
-          a = 2 + Math.floor(Math.random() * 7); // 2..8
-          b = 1 + Math.floor(Math.random() * (a - 1)); // 1..a-1
+          // Subtração simples começando até 5, sobrando 1..4
+          a = 2 + Math.floor(Math.random() * 4); // 2..5
+          b = 1 + Math.floor(Math.random() * Math.min(2, a - 1)); // tira 1 ou 2
           answer = a - b;
         }
         const key = `${mode}-${a}-${b}`;
@@ -1023,12 +1025,8 @@
         boardEl.appendChild(gAll);
       }
 
-      // Build 4 unique number choices (1..10) including answer
-      const nearby = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-        .filter((n) => n !== answer)
-        .sort((x, y) => Math.abs(x - answer) - Math.abs(y - answer) || Math.random() - 0.5)
-        .slice(0, 5);
-      const distractors = shuffle(nearby).slice(0, 3);
+      // Build 3 unique number choices (1..5) including answer
+      const distractors = shuffle([1, 2, 3, 4, 5].filter((n) => n !== answer)).slice(0, 2);
       const choices = shuffle([answer, ...distractors]);
 
       optionsEl.innerHTML = "";

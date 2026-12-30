@@ -1,8 +1,8 @@
 /* ============================================================================
    MUNDO DO DANNY GO! — SERVICE WORKER (PWA + OFFLINE)
    ============================================================================ */
-
-const CACHE_NAME = "danny-go-v9";
+uym
+const CACHE_NAME = "danny-go-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
