@@ -196,6 +196,25 @@
           <p class="game-card-skill">🅰️ Letras A E I O U</p>
         </div>
       </button>
+
+      <!-- Jogo 11: Somas do Danny! (4-5 anos) -->
+      <button type="button" class="game-card card-math" data-game="math">
+        <span class="card-age-tag">4–5 anos</span>
+        <div class="game-card-art">
+          <div class="card-mini-math" aria-hidden="true">
+            <span class="math-chip">2</span>
+            <span class="math-op-chip">+</span>
+            <span class="math-chip">3</span>
+            <span class="math-op-chip">=</span>
+            <span class="math-chip math-q">?</span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🧮</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Somas do Danny!</h2>
+          <p class="game-card-skill">➕ Somar e Tirar (até 10)</p>
+        </div>
+      </button>
     </main>
 
     <footer class="menu-footer">
@@ -906,6 +925,47 @@
       </div>
 
       <div id="vowels-choices" class="vowels-grid" role="group" aria-label="Opções de vogais"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 11: SOMAS DO DANNY! (4-5 ANOS) ==================== -->
+  <div id="game-math" class="screen edu-screen edu-math hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="math-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Modo das Continhas">
+        <button type="button" class="mode-pill active" data-math-mode="add">➕ Somar</button>
+        <button type="button" class="mode-pill" data-math-mode="sub">➖ Tirar</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage math-stage">
+      <div class="danny-prompt-bar compact">
+        <img id="math-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny small" />
+        <div class="speech-bubble">
+          <div class="speech-text-wrap">
+            <p id="math-prompt-text" class="prompt-text">2 + 1 = ?</p>
+            <p id="math-feedback" class="prompt-feedback">Toque nos bichinhos para contar! 👆</p>
+          </div>
+          <button id="math-btn-speak" class="speak-btn" type="button" title="Ouvir a continha de novo" aria-label="Ouvir a continha de novo">🗣️</button>
+        </div>
+      </div>
+
+      <div id="math-board" class="math-board" aria-label="Visualização da continha com personagens"></div>
+
+      <div id="math-options" class="math-options" role="group" aria-label="Escolha o resultado"></div>
     </main>
   </div>
 

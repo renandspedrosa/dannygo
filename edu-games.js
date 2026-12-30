@@ -886,10 +886,228 @@
     };
   })();
 
+  // ==================== JOGO 11: SOMAS DO DANNY! (4-5 ANOS) ====================
+  const MathGame = (() => {
+    const FRIENDS = [
+      { id: "dino", name: "dinossauros", img: "./assets/characters/dino.svg" },
+      { id: "bear", name: "ursos", img: "./assets/characters/urso.svg" },
+      { id: "rocket", name: "foguetes", img: "./assets/characters/foguete.svg" },
+      { id: "shark", name: "tubarões", img: "./assets/characters/tubarao.svg" },
+      { id: "robot", name: "robôs", img: "./assets/characters/robo.svg" },
+      { id: "kent", name: "elefantes", img: "./assets/kent-elephant.png" },
+      { id: "saber", name: "sabres", img: "./assets/characters/sabre.svg" },
+    ];
+
+    const NUM_WORDS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
+
+    const starsEl = document.getElementById("math-stars");
+    const dannyEl = document.getElementById("math-danny");
+    const promptEl = document.getElementById("math-prompt-text");
+    const feedbackEl = document.getElementById("math-feedback");
+    const boardEl = document.getElementById("math-board");
+    const optionsEl = document.getElementById("math-options");
+    const speakBtn = document.getElementById("math-btn-speak");
+    const modeBtns = document.querySelectorAll("[data-math-mode]");
+
+    let mode = "add"; // "add" | "sub"
+    let stars = 0;
+    let lastKey = "";
+    let lastFriendId = "";
+    let currentClips = [];
+    let currentSpeech = "";
+    let countedSoFar = 0;
+    let answer = 2;
+    let locked = false;
+    let wrongAttempts = 0;
+    let nextTimer = null;
+
+    function makeFriendTile(friend, crossed = false) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = crossed ? "math-item crossed" : "math-item";
+      btn.innerHTML = `<img src="${friend.img}" alt="" aria-hidden="true" draggable="false" />${
+        crossed ? '<span class="math-cross" aria-hidden="true">✕</span>' : ""
+      }`;
+      btn.setAttribute("aria-label", crossed ? "Removido" : friend.name);
+
+      if (!crossed) {
+        btn.addEventListener("click", () => {
+          if (locked) return;
+          if (!btn.classList.contains("counted")) {
+            countedSoFar++;
+            btn.classList.add("counted");
+            const badge = document.createElement("span");
+            badge.className = "critter-badge";
+            badge.textContent = String(countedSoFar);
+            btn.appendChild(badge);
+            audio().countNote(Math.min(6, countedSoFar));
+            if (countedSoFar <= 10) {
+              audio().playVoice(`num-${countedSoFar}`, NUM_WORDS[countedSoFar]);
+            }
+            if (countedSoFar === answer) {
+              feedbackEl.textContent = `Deu ${answer}! Agora toque no número ${answer}! 👇`;
+            } else {
+              feedbackEl.textContent = `Contando: ${countedSoFar}...`;
+            }
+          } else {
+            audio().pop();
+          }
+        });
+      }
+      return btn;
+    }
+
+    function nextRound() {
+      clearTimeout(nextTimer);
+      locked = false;
+      countedSoFar = 0;
+      wrongAttempts = 0;
+
+      const friendPool = FRIENDS.filter((f) => f.id !== lastFriendId);
+      const friend = friendPool[Math.floor(Math.random() * friendPool.length)];
+      lastFriendId = friend.id;
+
+      let a = 1;
+      let b = 1;
+      for (let tries = 0; tries < 8; tries++) {
+        if (mode === "add") {
+          a = 1 + Math.floor(Math.random() * 5);
+          b = 1 + Math.floor(Math.random() * 5);
+          answer = a + b;
+        } else {
+          a = 2 + Math.floor(Math.random() * 7); // 2..8
+          b = 1 + Math.floor(Math.random() * (a - 1)); // 1..a-1
+          answer = a - b;
+        }
+        const key = `${mode}-${a}-${b}`;
+        if (key !== lastKey) {
+          lastKey = key;
+          break;
+        }
+      }
+
+      const opSymbol = mode === "add" ? "+" : "−";
+      const opClip = mode === "add" ? "math-plus" : "math-minus";
+      const opWord = mode === "add" ? "mais" : "menos";
+
+      promptEl.textContent = `${a} ${opSymbol} ${b} = ?`;
+      feedbackEl.textContent =
+        mode === "add"
+          ? "Toque nos bichinhos para somar todos juntos! 👆"
+          : "Conte só os bichinhos que ficaram! 👆";
+
+      currentClips = [`num-${a}`, opClip, `num-${b}`, "math-equals"];
+      currentSpeech = `${NUM_WORDS[a]} ${opWord} ${NUM_WORDS[b]}, quanto dá?`;
+
+      // Render visual math board
+      boardEl.innerHTML = "";
+      if (mode === "add") {
+        const g1 = document.createElement("div");
+        g1.className = "math-group";
+        for (let i = 0; i < a; i++) g1.appendChild(makeFriendTile(friend, false));
+
+        const opEl = document.createElement("div");
+        opEl.className = "math-op-sign";
+        opEl.textContent = "+";
+
+        const g2 = document.createElement("div");
+        g2.className = "math-group";
+        for (let i = 0; i < b; i++) g2.appendChild(makeFriendTile(friend, false));
+
+        boardEl.append(g1, opEl, g2);
+      } else {
+        const gAll = document.createElement("div");
+        gAll.className = "math-group math-group-wide";
+        for (let i = 0; i < answer; i++) gAll.appendChild(makeFriendTile(friend, false));
+        for (let i = 0; i < b; i++) gAll.appendChild(makeFriendTile(friend, true));
+        boardEl.appendChild(gAll);
+      }
+
+      // Build 4 unique number choices (1..10) including answer
+      const nearby = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        .filter((n) => n !== answer)
+        .sort((x, y) => Math.abs(x - answer) - Math.abs(y - answer) || Math.random() - 0.5)
+        .slice(0, 5);
+      const distractors = shuffle(nearby).slice(0, 3);
+      const choices = shuffle([answer, ...distractors]);
+
+      optionsEl.innerHTML = "";
+      choices.forEach((num) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "number-btn math-num-btn";
+        btn.dataset.correct = num === answer ? "1" : "0";
+        const dotsHtml = Array.from({ length: num }, () => '<span class="number-dot"></span>').join("");
+        btn.innerHTML = `
+          <span class="number-digit">${num}</span>
+          <span class="number-dots math-dots" aria-hidden="true">${dotsHtml}</span>
+        `;
+        btn.addEventListener("click", () => handleChoice(btn, num === answer));
+        optionsEl.appendChild(btn);
+      });
+
+      audio().playVoice(currentClips, currentSpeech);
+    }
+
+    function handleChoice(btn, isCorrect) {
+      if (locked) return;
+      const a = audio();
+      if (isCorrect) {
+        locked = true;
+        stars++;
+        starsEl.textContent = String(stars);
+        btn.classList.add("correct");
+        promptEl.textContent = promptEl.textContent.replace("?", String(answer));
+        feedbackEl.textContent = `${randomPraise()} A resposta é ${answer}! 🎉`;
+        a.success();
+        a.playVoice(["praise-1", `num-${answer}`], `Isso aí! ${NUM_WORDS[answer]}!`);
+        celebrateDanny(dannyEl);
+        spawnConfetti(26);
+        nextTimer = setTimeout(nextRound, 2000);
+      } else {
+        wrongAttempts++;
+        btn.classList.remove("wrong");
+        void btn.offsetWidth;
+        btn.classList.add("wrong");
+        feedbackEl.textContent = "Quase! Toque nos bichinhos para contar! 😊";
+        a.gentleOops();
+        if (wrongAttempts >= 2) {
+          const rightBtn = optionsEl.querySelector('[data-correct="1"]');
+          if (rightBtn) rightBtn.classList.add("hint-glow");
+        }
+      }
+    }
+
+    bindBubbleReplay(speakBtn, () => {
+      audio().pop();
+      audio().playVoice(currentClips, currentSpeech);
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mathMode;
+        modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        audio().pop();
+        nextRound();
+      });
+    });
+
+    return {
+      enter() {
+        nextRound();
+      },
+      exit() {
+        clearTimeout(nextTimer);
+        audio().stopSpeech();
+      },
+    };
+  })();
+
   window.DannyEduGames = {
     animals: AnimalsGame,
     sizes: SizesGame,
     shadows: ShadowsGame,
     vowels: VowelsGame,
+    math: MathGame,
   };
 })();

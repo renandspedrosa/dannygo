@@ -1001,6 +1001,7 @@
     sizes: document.getElementById("game-sizes"),
     shadows: document.getElementById("game-shadows"),
     vowels: document.getElementById("game-vowels"),
+    math: document.getElementById("game-math"),
   };
 
   let activeScreen = "menu";
