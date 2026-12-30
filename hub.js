@@ -376,7 +376,7 @@
       if (enabled) pop();
     }
 
-    return { pop, flip, countNote, gentleOops, success, fanfare, speak, playVoice, stopSpeech, setEnabled, toggle, unlockMobileAudio };
+    return { tone, pop, flip, countNote, gentleOops, success, fanfare, speak, playVoice, stopSpeech, setEnabled, toggle, unlockMobileAudio };
   })();
 
   // -------------------- SHARED CONFETTI & HELPERS --------------------
@@ -997,6 +997,10 @@
     memory: document.getElementById("game-memory"),
     glow: document.getElementById("game-glow"),
     lava: document.getElementById("game-lava"),
+    animals: document.getElementById("game-animals"),
+    sizes: document.getElementById("game-sizes"),
+    shadows: document.getElementById("game-shadows"),
+    vowels: document.getElementById("game-vowels"),
   };
 
   let activeScreen = "menu";
@@ -1011,6 +1015,9 @@
     if (activeScreen === "memory") MemoryGame.exit();
     if (activeScreen === "glow" && window.DannyGlowGame) window.DannyGlowGame.exit();
     if (activeScreen === "lava" && window.DannyLavaBoatGame) window.DannyLavaBoatGame.exit();
+    if (window.DannyEduGames && window.DannyEduGames[activeScreen]) {
+      window.DannyEduGames[activeScreen].exit();
+    }
 
     Object.entries(screens).forEach(([key, el]) => {
       if (el) el.classList.toggle("hidden", key !== name);
@@ -1025,6 +1032,9 @@
     if (name === "memory") MemoryGame.enter();
     if (name === "glow" && window.DannyGlowGame) window.DannyGlowGame.enter();
     if (name === "lava" && window.DannyLavaBoatGame) window.DannyLavaBoatGame.enter();
+    if (window.DannyEduGames && window.DannyEduGames[name]) {
+      window.DannyEduGames[name].enter();
+    }
   }
 
   // Menu game cards
@@ -1068,11 +1078,14 @@
     }
   });
 
-  // Expose Hub sync hook for game.js
+  // Expose Hub sync hook for game.js & edu-games.js
   window.DannyHub = {
     showScreen,
     setSoundEnabled: HubAudio.setEnabled,
     playVoice: HubAudio.playVoice,
+    audio: HubAudio,
+    randomPraise,
+    celebrateDanny,
   };
 
   // ==================== PWA: SERVICE WORKER & INSTALL APP ====================

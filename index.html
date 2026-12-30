@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Danny Go!" />
   <title>Mundo do Danny Go! 🌈 Jogos Educativos</title>
-  <meta name="description" content="Jogos divertidos e educativos do Danny Go! para crianças de 3 anos: Pula-Pula, Cores e Formas, Contar e Memória." />
+  <meta name="description" content="Jogos divertidos e educativos do Danny Go! para crianças de 3 anos: Pula-Pula, Cores e Formas, Contar, Memória, Som dos Bichos, Grande e Pequeno, Sombras e Vogais." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
@@ -130,6 +130,70 @@
         <div class="game-card-info">
           <h2 class="game-card-title">Fuga da Lava!</h2>
           <p class="game-card-skill">🚤 Danny &amp; Kent no Barco</p>
+        </div>
+      </button>
+
+      <!-- Jogo 7: Som dos Bichos! -->
+      <button type="button" class="game-card card-animals" data-game="animals">
+        <div class="game-card-art">
+          <div class="card-mini-animals" aria-hidden="true">
+            <span class="mini-animal">🐶</span>
+            <span class="mini-animal">🐱</span>
+            <span class="mini-animal">🐄</span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🔊</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Som dos Bichos!</h2>
+          <p class="game-card-skill">🐾 Sons e Animais</p>
+        </div>
+      </button>
+
+      <!-- Jogo 8: Grande e Pequeno! -->
+      <button type="button" class="game-card card-sizes" data-game="sizes">
+        <div class="game-card-art">
+          <div class="card-mini-sizes" aria-hidden="true">
+            <img src="./assets/kent-elephant.png" alt="" class="mini-size-lg" />
+            <img src="./assets/kent-elephant.png" alt="" class="mini-size-sm" />
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">📏</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Grande e Pequeno!</h2>
+          <p class="game-card-skill">🐘 Maior e Menor</p>
+        </div>
+      </button>
+
+      <!-- Jogo 9: Ache a Sombra! -->
+      <button type="button" class="game-card card-shadows" data-game="shadows">
+        <div class="game-card-art">
+          <div class="card-mini-shadows" aria-hidden="true">
+            <img src="./assets/characters/dino.svg" alt="" class="mini-shadow-silhouette" />
+            <img src="./assets/characters/dino.svg" alt="" class="mini-shadow-real" />
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🔎</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Ache a Sombra!</h2>
+          <p class="game-card-skill">👤 Silhuetas e Atenção</p>
+        </div>
+      </button>
+
+      <!-- Jogo 10: Vogais do Danny! -->
+      <button type="button" class="game-card card-vowels" data-game="vowels">
+        <div class="game-card-art">
+          <div class="card-mini-vowels" aria-hidden="true">
+            <span class="vowel-chip v-a">A</span>
+            <span class="vowel-chip v-e">E</span>
+            <span class="vowel-chip v-i">I</span>
+            <span class="vowel-chip v-o">O</span>
+            <span class="vowel-chip v-u">U</span>
+          </div>
+          <span class="card-badge-emoji" aria-hidden="true">🔤</span>
+        </div>
+        <div class="game-card-info">
+          <h2 class="game-card-title">Vogais do Danny!</h2>
+          <p class="game-card-skill">🅰️ Letras A E I O U</p>
         </div>
       </button>
     </main>
@@ -679,6 +743,172 @@
     </footer>
   </div>
 
+  <!-- ==================== JOGO 7: SOM DOS BICHOS! ==================== -->
+  <div id="game-animals" class="screen edu-screen edu-animals hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="animals-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Modo do Som dos Bichos">
+        <button type="button" class="mode-pill active" data-animals-mode="quiz">🎵 Adivinhar</button>
+        <button type="button" class="mode-pill" data-animals-mode="explore">🐾 Brincar</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage animals-stage">
+      <div class="danny-prompt-bar">
+        <img id="animals-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny" />
+        <div class="speech-bubble">
+          <div class="speech-text-wrap">
+            <p id="animals-prompt-text" class="prompt-text">Que bicho faz esse som?</p>
+            <p id="animals-feedback" class="prompt-feedback">Toque no bichinho certo! 👆</p>
+          </div>
+          <button id="animals-btn-speak" class="speak-btn" type="button" title="Ouvir o som de novo" aria-label="Ouvir o som de novo">🔊</button>
+        </div>
+      </div>
+
+      <button id="animals-sound-banner" class="animal-sound-banner" type="button" aria-label="Ouvir o som do bicho novamente">
+        <span class="animal-sound-wave" aria-hidden="true">🔊</span>
+        <span id="animals-sound-text" class="animal-sound-text">Au! Au!</span>
+        <span class="animal-sound-tap">Toque para ouvir!</span>
+      </button>
+
+      <div id="animals-choices" class="choices-grid animals-grid" role="group" aria-label="Opções de animais"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 8: GRANDE E PEQUENO! ==================== -->
+  <div id="game-sizes" class="screen edu-screen edu-sizes hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="sizes-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Modo de Grande e Pequeno">
+        <button type="button" class="mode-pill active" data-sizes-mode="compare">🐘 Maior / Menor</button>
+        <button type="button" class="mode-pill" data-sizes-mode="order">📏 Em Ordem</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage sizes-stage">
+      <div class="danny-prompt-bar">
+        <img id="sizes-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny" />
+        <div class="speech-bubble">
+          <div id="sizes-target-preview" class="target-preview" aria-hidden="true"></div>
+          <div class="speech-text-wrap">
+            <p id="sizes-prompt-text" class="prompt-text">Qual é o MAIOR?</p>
+            <p id="sizes-feedback" class="prompt-feedback">Toque na figurinha certa! 👆</p>
+          </div>
+          <button id="sizes-btn-speak" class="speak-btn" type="button" title="Ouvir de novo" aria-label="Ouvir de novo">🗣️</button>
+        </div>
+      </div>
+
+      <div id="sizes-choices" class="sizes-grid" role="group" aria-label="Opções de tamanhos"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 9: ACHE A SOMBRA! ==================== -->
+  <div id="game-shadows" class="screen edu-screen edu-shadows hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="shadows-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-title-pill">🔎 Ache a Sombra!</div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage shadows-stage">
+      <div class="danny-prompt-bar compact">
+        <img id="shadows-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny small" />
+        <div class="speech-bubble">
+          <div class="speech-text-wrap">
+            <p id="shadows-prompt-text" class="prompt-text">De quem é essa sombra? 🔎</p>
+            <p id="shadows-feedback" class="prompt-feedback">Toque no amiguinho igual à sombra! 👆</p>
+          </div>
+          <button id="shadows-btn-speak" class="speak-btn" type="button" title="Ouvir de novo" aria-label="Ouvir de novo">🗣️</button>
+        </div>
+      </div>
+
+      <div id="shadows-spotlight" class="shadow-spotlight" aria-label="Sombra misteriosa">
+        <img id="shadows-target-img" src="./assets/characters/dino.svg" alt="Sombra misteriosa" class="shadow-target-img is-silhouette" />
+        <span id="shadows-target-name" class="shadow-target-name hidden"></span>
+      </div>
+
+      <div id="shadows-choices" class="choices-grid shadows-grid" role="group" aria-label="Escolha o personagem da sombra"></div>
+    </main>
+  </div>
+
+  <!-- ==================== JOGO 10: VOGAIS DO DANNY! ==================== -->
+  <div id="game-vowels" class="screen edu-screen edu-vowels hidden">
+    <header class="edu-hud">
+      <div class="edu-hud-left">
+        <button class="icon-btn home-btn" type="button" data-action="go-menu" title="Voltar ao Menu" aria-label="Voltar ao Menu">🏠</button>
+        <div class="score-pill">
+          <span class="pill-icon" aria-hidden="true">⭐</span>
+          <span id="vowels-stars" class="pill-number">0</span>
+        </div>
+      </div>
+
+      <div class="edu-mode-pills" role="group" aria-label="Modo das Vogais">
+        <button type="button" class="mode-pill active" data-vowels-mode="quiz">🎯 Achar Letra</button>
+        <button type="button" class="mode-pill" data-vowels-mode="explore">🔤 Brincar A-E-I-O-U</button>
+      </div>
+
+      <div class="edu-hud-right">
+        <button class="icon-btn" type="button" data-action="toggle-sound" title="Ligar ou desligar som" aria-label="Ligar ou desligar som">
+          <span class="sound-icon-sync">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="edu-stage vowels-stage">
+      <div class="danny-prompt-bar">
+        <img id="vowels-danny" src="./assets/danny-run.png" alt="Danny Go" class="prompt-danny" />
+        <div class="speech-bubble">
+          <div id="vowels-target-preview" class="target-preview" aria-hidden="true"></div>
+          <div class="speech-text-wrap">
+            <p id="vowels-prompt-text" class="prompt-text">Ache a letra A de Abelha!</p>
+            <p id="vowels-feedback" class="prompt-feedback">Toque na letrinha certa! 👆</p>
+          </div>
+          <button id="vowels-btn-speak" class="speak-btn" type="button" title="Ouvir de novo" aria-label="Ouvir de novo">🗣️</button>
+        </div>
+      </div>
+
+      <div id="vowels-choices" class="vowels-grid" role="group" aria-label="Opções de vogais"></div>
+    </main>
+  </div>
+
   <!-- Install App Guide Overlay (iPhone / Safari & fallback) -->
   <div id="install-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="overlay-card install-card">
@@ -702,6 +932,7 @@
   <script src="./game.js"></script>
   <script src="./glow-genius.js"></script>
   <script src="./lava-boat.js"></script>
+  <script src="./edu-games.js"></script>
   <script src="./hub.js"></script>
 </body>
 </html>
